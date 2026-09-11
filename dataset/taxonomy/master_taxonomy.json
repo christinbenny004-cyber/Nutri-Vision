@@ -1,0 +1,204 @@
+{
+  "version": "2.0",
+  "total_classes": 122,
+  "Food": {
+    "Indian": {
+      "Rice Dishes": [
+        "Biryani",
+        "Chicken Biryani",
+        "Mutton Biryani",
+        "Veg Biryani"
+      ],
+      "Breads": [
+        "Butter Naan",
+        "Chapati"
+      ],
+      "Curries & Gravies": [
+        "Chicken Curry",
+        "Dal Makhani",
+        "Kadai Paneer",
+        "Chole Bhature"
+      ],
+      "South Indian": [
+        "Masala Dosa",
+        "Idli"
+      ],
+      "Street Food & Snacks": [
+        "Samosa",
+        "Pakode",
+        "Paani Puri",
+        "Pav Bhaji",
+        "Kaathi Rolls",
+        "Dhokla"
+      ],
+      "Indo-Tibetan": [
+        "Momos"
+      ],
+      "Desserts & Beverages": [
+        "Jalebi",
+        "Kulfi",
+        "Chai"
+      ]
+    },
+    "American": {
+      "Burgers & Sandwiches": [
+        "Burger",
+        "Hamburger",
+        "Club Sandwich",
+        "Grilled Cheese Sandwich",
+        "Pulled Pork Sandwich",
+        "Lobster Roll Sandwich",
+        "Hot Dog"
+      ],
+      "Barbecue & Meat": [
+        "Baby Back Ribs",
+        "Chicken Wings",
+        "Steak",
+        "Filet Mignon",
+        "Prime Rib",
+        "Pork Chop"
+      ],
+      "Sides & Fast Food": [
+        "French Fries",
+        "Onion Rings",
+        "Macaroni and Cheese",
+        "Poutine",
+        "Shrimp and Grits"
+      ],
+      "Breakfast": [
+        "Pancakes",
+        "Waffles",
+        "French Toast",
+        "Eggs Benedict",
+        "Breakfast Burrito",
+        "Omelette",
+        "Deviled Eggs"
+      ]
+    },
+    "Italian": {
+      "Pizza": [
+        "Pizza"
+      ],
+      "Pasta": [
+        "Lasagna",
+        "Ravioli",
+        "Spaghetti Bolognese",
+        "Spaghetti Carbonara",
+        "Gnocchi"
+      ],
+      "Risotto & Appetizers": [
+        "Risotto",
+        "Bruschetta",
+        "Caprese Salad",
+        "Garlic Bread"
+      ],
+      "Desserts": [
+        "Tiramisu",
+        "Cannoli",
+        "Panna Cotta"
+      ]
+    },
+    "Mexican & Latin American": {
+      "Main Dishes": [
+        "Tacos",
+        "Nachos",
+        "Chicken Quesadilla",
+        "Huevos Rancheros"
+      ],
+      "Dips & Seafood": [
+        "Guacamole",
+        "Ceviche"
+      ],
+      "Desserts": [
+        "Churros"
+      ]
+    },
+    "Japanese": {
+      "Sushi & Raw Fish": [
+        "Sushi",
+        "Sashimi",
+        "Tuna Tartare"
+      ],
+      "Noodles & Soups": [
+        "Ramen",
+        "Miso Soup"
+      ],
+      "Appetizers & Sides": [
+        "Gyoza",
+        "Takoyaki",
+        "Edamame",
+        "Seaweed Salad"
+      ]
+    },
+    "Chinese & East Asian": {
+      "Rice & Dim Sum": [
+        "Fried Rice",
+        "Dumplings",
+        "Bibimbap"
+      ],
+      "Main Specialties": [
+        "Peking Duck",
+        "Spring Rolls",
+        "Hot and Sour Soup",
+        "Pho",
+        "Pad Thai"
+      ]
+    },
+    "French & European": {
+      "Classic French": [
+        "Croque Madame",
+        "Escargots",
+        "Foie Gras",
+        "French Onion Soup",
+        "Crème Brûlée",
+        "Beignets"
+      ],
+      "Seafood & Specialties": [
+        "Paella",
+        "Fish and Chips",
+        "Clam Chowder",
+        "Lobster Bisque",
+        "Crab Cakes",
+        "Oysters",
+        "Mussels",
+        "Scallops",
+        "Fried Calamari",
+        "Grilled Salmon"
+      ],
+      "Beef & Charcuterie": [
+        "Beef Carpaccio",
+        "Beef Tartare",
+        "Cheese Plate"
+      ],
+      "Salads": [
+        "Caesar Salad",
+        "Greek Salad",
+        "Beet Salad"
+      ],
+      "Middle Eastern": [
+        "Baklava",
+        "Falafel",
+        "Hummus"
+      ]
+    },
+    "Bakery & Desserts": {
+      "Cakes": [
+        "Chocolate Cake",
+        "Carrot Cake",
+        "Red Velvet Cake",
+        "Strawberry Shortcake",
+        "Cheesecake"
+      ],
+      "Pastries & Sweets": [
+        "Apple Pie",
+        "Bread Pudding",
+        "Chocolate Mousse",
+        "Cupcakes",
+        "Donuts",
+        "Macarons",
+        "Ice Cream",
+        "Frozen Yogurt"
+      ]
+    }
+  }
+}

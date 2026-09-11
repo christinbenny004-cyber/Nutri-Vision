@@ -1,0 +1,11 @@
+# YOLO dataset configuration for Single-Class ("Food") Detection
+# Use this config to train a binary YOLO detector (Food vs Background)
+# rather than predicting specific classes.
+
+path: /kaggle/working/synthetic_data # dataset root dir
+train: images/train  # train images (relative to 'path')
+val: images/val      # val images (relative to 'path')
+
+# Classes
+names:
+  0: food

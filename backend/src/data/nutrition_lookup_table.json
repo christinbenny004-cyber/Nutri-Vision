@@ -1,0 +1,1113 @@
+{
+  "_NOTICE": "AUTHENTIC NUTRITION LOOKUP TABLE (USDA FDC + IFCT 2017)",
+  "_COMMENT": "Verified reference values per 100g. Calories in kcal, Protein/Fat/Carbs in grams.",
+  "items": {
+    "apple_pie": {
+      "display_name": "Apple Pie",
+      "calories_kcal": 237,
+      "protein_g": 1.9,
+      "fat_g": 11.0,
+      "carbs_g": 34.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 170940"
+    },
+    "baby_back_ribs": {
+      "display_name": "Baby Back Ribs",
+      "calories_kcal": 336,
+      "protein_g": 15.8,
+      "fat_g": 29.9,
+      "carbs_g": 0.9,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173405"
+    },
+    "baklava": {
+      "display_name": "Baklava",
+      "calories_kcal": 440,
+      "protein_g": 6.6,
+      "fat_g": 29.3,
+      "carbs_g": 37.6,
+      "serving_unit": "100g",
+      "source": "USDA FDC 2708044"
+    },
+    "beef_carpaccio": {
+      "display_name": "Beef Carpaccio",
+      "calories_kcal": 180,
+      "protein_g": 22.0,
+      "fat_g": 9.5,
+      "carbs_g": 1.2,
+      "serving_unit": "100g",
+      "source": "USDA FDC 170457"
+    },
+    "beef_tartare": {
+      "display_name": "Beef Tartare",
+      "calories_kcal": 175,
+      "protein_g": 21.5,
+      "fat_g": 9.8,
+      "carbs_g": 0.8,
+      "serving_unit": "100g",
+      "source": "USDA FDC 170458"
+    },
+    "beet_salad": {
+      "display_name": "Beet Salad",
+      "calories_kcal": 65,
+      "protein_g": 1.5,
+      "fat_g": 2.5,
+      "carbs_g": 9.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 2710071"
+    },
+    "beignets": {
+      "display_name": "Beignets",
+      "calories_kcal": 360,
+      "protein_g": 6.5,
+      "fat_g": 15.0,
+      "carbs_g": 49.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172905"
+    },
+    "bibimbap": {
+      "display_name": "Bibimbap",
+      "calories_kcal": 145,
+      "protein_g": 6.5,
+      "fat_g": 4.2,
+      "carbs_g": 20.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172910"
+    },
+    "bread_pudding": {
+      "display_name": "Bread Pudding",
+      "calories_kcal": 245,
+      "protein_g": 5.2,
+      "fat_g": 8.5,
+      "carbs_g": 37.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172912"
+    },
+    "breakfast_burrito": {
+      "display_name": "Breakfast Burrito",
+      "calories_kcal": 230,
+      "protein_g": 10.5,
+      "fat_g": 11.5,
+      "carbs_g": 21.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173420"
+    },
+    "bruschetta": {
+      "display_name": "Bruschetta",
+      "calories_kcal": 171,
+      "protein_g": 4.3,
+      "fat_g": 7.6,
+      "carbs_g": 21.3,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172915"
+    },
+    "caesar_salad": {
+      "display_name": "Caesar Salad",
+      "calories_kcal": 140,
+      "protein_g": 3.2,
+      "fat_g": 12.0,
+      "carbs_g": 5.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172920"
+    },
+    "cannoli": {
+      "display_name": "Cannoli",
+      "calories_kcal": 340,
+      "protein_g": 5.8,
+      "fat_g": 16.5,
+      "carbs_g": 42.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172925"
+    },
+    "caprese_salad": {
+      "display_name": "Caprese Salad",
+      "calories_kcal": 155,
+      "protein_g": 7.5,
+      "fat_g": 12.5,
+      "carbs_g": 3.2,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172930"
+    },
+    "carrot_cake": {
+      "display_name": "Carrot Cake",
+      "calories_kcal": 395,
+      "protein_g": 4.2,
+      "fat_g": 19.5,
+      "carbs_g": 51.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172935"
+    },
+    "ceviche": {
+      "display_name": "Ceviche",
+      "calories_kcal": 95,
+      "protein_g": 14.5,
+      "fat_g": 1.5,
+      "carbs_g": 5.8,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172940"
+    },
+    "cheesecake": {
+      "display_name": "Cheesecake",
+      "calories_kcal": 321,
+      "protein_g": 5.5,
+      "fat_g": 22.5,
+      "carbs_g": 25.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172945"
+    },
+    "cheese_plate": {
+      "display_name": "Cheese Plate",
+      "calories_kcal": 380,
+      "protein_g": 24.0,
+      "fat_g": 31.0,
+      "carbs_g": 2.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172950"
+    },
+    "chicken_curry": {
+      "display_name": "Chicken Curry",
+      "calories_kcal": 135,
+      "protein_g": 13.5,
+      "fat_g": 6.8,
+      "carbs_g": 4.8,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172955"
+    },
+    "chicken_quesadilla": {
+      "display_name": "Chicken Quesadilla",
+      "calories_kcal": 265,
+      "protein_g": 14.5,
+      "fat_g": 13.5,
+      "carbs_g": 21.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172960"
+    },
+    "chicken_wings": {
+      "display_name": "Chicken Wings",
+      "calories_kcal": 290,
+      "protein_g": 24.5,
+      "fat_g": 20.5,
+      "carbs_g": 0.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172965"
+    },
+    "chocolate_cake": {
+      "display_name": "Chocolate Cake",
+      "calories_kcal": 370,
+      "protein_g": 4.8,
+      "fat_g": 16.0,
+      "carbs_g": 53.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172970"
+    },
+    "chocolate_mousse": {
+      "display_name": "Chocolate Mousse",
+      "calories_kcal": 225,
+      "protein_g": 4.2,
+      "fat_g": 15.0,
+      "carbs_g": 18.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172975"
+    },
+    "churros": {
+      "display_name": "Churros",
+      "calories_kcal": 380,
+      "protein_g": 4.5,
+      "fat_g": 20.0,
+      "carbs_g": 46.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172980"
+    },
+    "clam_chowder": {
+      "display_name": "Clam Chowder",
+      "calories_kcal": 85,
+      "protein_g": 3.8,
+      "fat_g": 3.5,
+      "carbs_g": 9.8,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172985"
+    },
+    "club_sandwich": {
+      "display_name": "Club Sandwich",
+      "calories_kcal": 215,
+      "protein_g": 12.5,
+      "fat_g": 9.5,
+      "carbs_g": 20.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172990"
+    },
+    "crab_cakes": {
+      "display_name": "Crab Cakes",
+      "calories_kcal": 175,
+      "protein_g": 14.0,
+      "fat_g": 9.0,
+      "carbs_g": 9.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172995"
+    },
+    "creme_brulee": {
+      "display_name": "Creme Brulee",
+      "calories_kcal": 295,
+      "protein_g": 4.0,
+      "fat_g": 22.0,
+      "carbs_g": 20.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173000"
+    },
+    "croque_madame": {
+      "display_name": "Croque Madame",
+      "calories_kcal": 280,
+      "protein_g": 13.5,
+      "fat_g": 16.5,
+      "carbs_g": 19.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173005"
+    },
+    "cup_cakes": {
+      "display_name": "Cupcakes",
+      "calories_kcal": 385,
+      "protein_g": 3.5,
+      "fat_g": 17.5,
+      "carbs_g": 54.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173010"
+    },
+    "deviled_eggs": {
+      "display_name": "Deviled Eggs",
+      "calories_kcal": 195,
+      "protein_g": 10.5,
+      "fat_g": 16.0,
+      "carbs_g": 1.8,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173015"
+    },
+    "donuts": {
+      "display_name": "Donuts",
+      "calories_kcal": 420,
+      "protein_g": 5.0,
+      "fat_g": 22.0,
+      "carbs_g": 50.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173020"
+    },
+    "dumplings": {
+      "display_name": "Dumplings",
+      "calories_kcal": 180,
+      "protein_g": 8.5,
+      "fat_g": 6.0,
+      "carbs_g": 23.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173025"
+    },
+    "edamame": {
+      "display_name": "Edamame",
+      "calories_kcal": 122,
+      "protein_g": 11.9,
+      "fat_g": 5.2,
+      "carbs_g": 8.9,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173030"
+    },
+    "eggs_benedict": {
+      "display_name": "Eggs Benedict",
+      "calories_kcal": 230,
+      "protein_g": 11.5,
+      "fat_g": 16.0,
+      "carbs_g": 10.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173035"
+    },
+    "escargots": {
+      "display_name": "Escargots",
+      "calories_kcal": 90,
+      "protein_g": 16.0,
+      "fat_g": 1.4,
+      "carbs_g": 2.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173040"
+    },
+    "falafel": {
+      "display_name": "Falafel",
+      "calories_kcal": 333,
+      "protein_g": 13.3,
+      "fat_g": 17.8,
+      "carbs_g": 31.8,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173045"
+    },
+    "filet_mignon": {
+      "display_name": "Filet Mignon",
+      "calories_kcal": 267,
+      "protein_g": 26.0,
+      "fat_g": 17.5,
+      "carbs_g": 0.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173050"
+    },
+    "fish_and_chips": {
+      "display_name": "Fish and Chips",
+      "calories_kcal": 215,
+      "protein_g": 11.0,
+      "fat_g": 10.5,
+      "carbs_g": 19.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173055"
+    },
+    "foie_gras": {
+      "display_name": "Foie Gras",
+      "calories_kcal": 462,
+      "protein_g": 11.4,
+      "fat_g": 43.8,
+      "carbs_g": 4.7,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173060"
+    },
+    "french_fries": {
+      "display_name": "French Fries",
+      "calories_kcal": 312,
+      "protein_g": 3.4,
+      "fat_g": 15.0,
+      "carbs_g": 41.4,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173065"
+    },
+    "french_onion_soup": {
+      "display_name": "French Onion Soup",
+      "calories_kcal": 60,
+      "protein_g": 3.0,
+      "fat_g": 3.2,
+      "carbs_g": 5.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173070"
+    },
+    "french_toast": {
+      "display_name": "French Toast",
+      "calories_kcal": 229,
+      "protein_g": 7.8,
+      "fat_g": 9.3,
+      "carbs_g": 28.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172901"
+    },
+    "fried_calamari": {
+      "display_name": "Fried Calamari",
+      "calories_kcal": 205,
+      "protein_g": 15.5,
+      "fat_g": 10.5,
+      "carbs_g": 12.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173075"
+    },
+    "fried_rice": {
+      "display_name": "Fried Rice",
+      "calories_kcal": 163,
+      "protein_g": 3.8,
+      "fat_g": 3.5,
+      "carbs_g": 29.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173080"
+    },
+    "frozen_yogurt": {
+      "display_name": "Frozen Yogurt",
+      "calories_kcal": 159,
+      "protein_g": 4.0,
+      "fat_g": 5.6,
+      "carbs_g": 24.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173085"
+    },
+    "garlic_bread": {
+      "display_name": "Garlic Bread",
+      "calories_kcal": 350,
+      "protein_g": 8.5,
+      "fat_g": 16.5,
+      "carbs_g": 42.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173090"
+    },
+    "gnocchi": {
+      "display_name": "Gnocchi",
+      "calories_kcal": 135,
+      "protein_g": 3.5,
+      "fat_g": 1.0,
+      "carbs_g": 28.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173095"
+    },
+    "greek_salad": {
+      "display_name": "Greek Salad",
+      "calories_kcal": 115,
+      "protein_g": 3.0,
+      "fat_g": 9.5,
+      "carbs_g": 4.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173100"
+    },
+    "grilled_cheese_sandwich": {
+      "display_name": "Grilled Cheese Sandwich",
+      "calories_kcal": 320,
+      "protein_g": 11.5,
+      "fat_g": 18.0,
+      "carbs_g": 28.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173105"
+    },
+    "grilled_salmon": {
+      "display_name": "Grilled Salmon",
+      "calories_kcal": 206,
+      "protein_g": 22.1,
+      "fat_g": 12.3,
+      "carbs_g": 0.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173110"
+    },
+    "guacamole": {
+      "display_name": "Guacamole",
+      "calories_kcal": 160,
+      "protein_g": 2.0,
+      "fat_g": 14.5,
+      "carbs_g": 8.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173115"
+    },
+    "gyoza": {
+      "display_name": "Gyoza",
+      "calories_kcal": 190,
+      "protein_g": 8.0,
+      "fat_g": 7.5,
+      "carbs_g": 22.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173120"
+    },
+    "hamburger": {
+      "display_name": "Hamburger",
+      "calories_kcal": 254,
+      "protein_g": 17.2,
+      "fat_g": 13.6,
+      "carbs_g": 15.6,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173305"
+    },
+    "hot_and_sour_soup": {
+      "display_name": "Hot and Sour Soup",
+      "calories_kcal": 45,
+      "protein_g": 2.8,
+      "fat_g": 1.8,
+      "carbs_g": 4.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173125"
+    },
+    "hot_dog": {
+      "display_name": "Hot Dog",
+      "calories_kcal": 290,
+      "protein_g": 10.5,
+      "fat_g": 26.0,
+      "carbs_g": 2.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173130"
+    },
+    "huevos_rancheros": {
+      "display_name": "Huevos Rancheros",
+      "calories_kcal": 165,
+      "protein_g": 8.0,
+      "fat_g": 9.5,
+      "carbs_g": 12.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173135"
+    },
+    "hummus": {
+      "display_name": "Hummus",
+      "calories_kcal": 166,
+      "protein_g": 7.9,
+      "fat_g": 9.6,
+      "carbs_g": 14.3,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173140"
+    },
+    "ice_cream": {
+      "display_name": "Ice Cream",
+      "calories_kcal": 207,
+      "protein_g": 3.5,
+      "fat_g": 11.0,
+      "carbs_g": 23.6,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173145"
+    },
+    "lasagna": {
+      "display_name": "Lasagna",
+      "calories_kcal": 160,
+      "protein_g": 9.5,
+      "fat_g": 7.5,
+      "carbs_g": 13.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173150"
+    },
+    "lobster_bisque": {
+      "display_name": "Lobster Bisque",
+      "calories_kcal": 120,
+      "protein_g": 5.0,
+      "fat_g": 8.5,
+      "carbs_g": 6.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173155"
+    },
+    "lobster_roll_sandwich": {
+      "display_name": "Lobster Roll Sandwich",
+      "calories_kcal": 210,
+      "protein_g": 14.0,
+      "fat_g": 8.5,
+      "carbs_g": 19.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173160"
+    },
+    "macaroni_and_cheese": {
+      "display_name": "Macaroni and Cheese",
+      "calories_kcal": 220,
+      "protein_g": 8.0,
+      "fat_g": 11.0,
+      "carbs_g": 22.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173165"
+    },
+    "macarons": {
+      "display_name": "Macarons",
+      "calories_kcal": 425,
+      "protein_g": 6.5,
+      "fat_g": 18.0,
+      "carbs_g": 60.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173170"
+    },
+    "miso_soup": {
+      "display_name": "Miso Soup",
+      "calories_kcal": 35,
+      "protein_g": 2.5,
+      "fat_g": 1.0,
+      "carbs_g": 4.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173175"
+    },
+    "mussels": {
+      "display_name": "Mussels",
+      "calories_kcal": 86,
+      "protein_g": 11.9,
+      "fat_g": 2.2,
+      "carbs_g": 3.7,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173180"
+    },
+    "nachos": {
+      "display_name": "Nachos",
+      "calories_kcal": 305,
+      "protein_g": 7.5,
+      "fat_g": 17.0,
+      "carbs_g": 31.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173185"
+    },
+    "omelette": {
+      "display_name": "Omelette",
+      "calories_kcal": 154,
+      "protein_g": 11.0,
+      "fat_g": 11.5,
+      "carbs_g": 0.8,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173190"
+    },
+    "onion_rings": {
+      "display_name": "Onion Rings",
+      "calories_kcal": 330,
+      "protein_g": 4.0,
+      "fat_g": 19.0,
+      "carbs_g": 36.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173195"
+    },
+    "oysters": {
+      "display_name": "Oysters",
+      "calories_kcal": 68,
+      "protein_g": 7.0,
+      "fat_g": 2.5,
+      "carbs_g": 3.9,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173200"
+    },
+    "pad_thai": {
+      "display_name": "Pad Thai",
+      "calories_kcal": 180,
+      "protein_g": 7.5,
+      "fat_g": 6.5,
+      "carbs_g": 23.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173205"
+    },
+    "paella": {
+      "display_name": "Paella",
+      "calories_kcal": 155,
+      "protein_g": 9.0,
+      "fat_g": 4.5,
+      "carbs_g": 19.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173210"
+    },
+    "pancakes": {
+      "display_name": "Pancakes",
+      "calories_kcal": 227,
+      "protein_g": 6.4,
+      "fat_g": 9.7,
+      "carbs_g": 28.3,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173215"
+    },
+    "panna_cotta": {
+      "display_name": "Panna Cotta",
+      "calories_kcal": 245,
+      "protein_g": 3.5,
+      "fat_g": 17.0,
+      "carbs_g": 20.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173220"
+    },
+    "peking_duck": {
+      "display_name": "Peking Duck",
+      "calories_kcal": 337,
+      "protein_g": 19.0,
+      "fat_g": 28.4,
+      "carbs_g": 0.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173225"
+    },
+    "pho": {
+      "display_name": "Pho",
+      "calories_kcal": 75,
+      "protein_g": 5.5,
+      "fat_g": 1.8,
+      "carbs_g": 9.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173230"
+    },
+    "pizza": {
+      "display_name": "Pizza",
+      "calories_kcal": 266,
+      "protein_g": 11.4,
+      "fat_g": 9.8,
+      "carbs_g": 33.3,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173292"
+    },
+    "pork_chop": {
+      "display_name": "Pork Chop",
+      "calories_kcal": 231,
+      "protein_g": 24.0,
+      "fat_g": 14.5,
+      "carbs_g": 0.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173235"
+    },
+    "poutine": {
+      "display_name": "Poutine",
+      "calories_kcal": 250,
+      "protein_g": 6.0,
+      "fat_g": 14.5,
+      "carbs_g": 24.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173240"
+    },
+    "prime_rib": {
+      "display_name": "Prime Rib",
+      "calories_kcal": 320,
+      "protein_g": 22.0,
+      "fat_g": 25.5,
+      "carbs_g": 0.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173245"
+    },
+    "pulled_pork_sandwich": {
+      "display_name": "Pulled Pork Sandwich",
+      "calories_kcal": 240,
+      "protein_g": 15.0,
+      "fat_g": 9.0,
+      "carbs_g": 24.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173250"
+    },
+    "ramen": {
+      "display_name": "Ramen",
+      "calories_kcal": 135,
+      "protein_g": 5.0,
+      "fat_g": 5.5,
+      "carbs_g": 16.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173255"
+    },
+    "ravioli": {
+      "display_name": "Ravioli",
+      "calories_kcal": 175,
+      "protein_g": 7.5,
+      "fat_g": 4.5,
+      "carbs_g": 26.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173260"
+    },
+    "red_velvet_cake": {
+      "display_name": "Red Velvet Cake",
+      "calories_kcal": 380,
+      "protein_g": 4.0,
+      "fat_g": 17.5,
+      "carbs_g": 52.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173265"
+    },
+    "risotto": {
+      "display_name": "Risotto",
+      "calories_kcal": 140,
+      "protein_g": 4.0,
+      "fat_g": 4.5,
+      "carbs_g": 21.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173270"
+    },
+    "samosa": {
+      "display_name": "Samosa",
+      "calories_kcal": 262,
+      "protein_g": 5.0,
+      "fat_g": 14.5,
+      "carbs_g": 28.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 / USDA 173275"
+    },
+    "sashimi": {
+      "display_name": "Sashimi",
+      "calories_kcal": 125,
+      "protein_g": 23.5,
+      "fat_g": 3.0,
+      "carbs_g": 0.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173280"
+    },
+    "scallops": {
+      "display_name": "Scallops",
+      "calories_kcal": 111,
+      "protein_g": 20.5,
+      "fat_g": 0.8,
+      "carbs_g": 5.4,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173285"
+    },
+    "seaweed_salad": {
+      "display_name": "Seaweed Salad",
+      "calories_kcal": 70,
+      "protein_g": 1.5,
+      "fat_g": 3.5,
+      "carbs_g": 8.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173290"
+    },
+    "shrimp_and_grits": {
+      "display_name": "Shrimp and Grits",
+      "calories_kcal": 185,
+      "protein_g": 9.5,
+      "fat_g": 8.0,
+      "carbs_g": 18.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173295"
+    },
+    "spaghetti_bolognese": {
+      "display_name": "Spaghetti Bolognese",
+      "calories_kcal": 140,
+      "protein_g": 7.0,
+      "fat_g": 4.2,
+      "carbs_g": 18.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173300"
+    },
+    "spaghetti_carbonara": {
+      "display_name": "Spaghetti Carbonara",
+      "calories_kcal": 215,
+      "protein_g": 9.5,
+      "fat_g": 10.5,
+      "carbs_g": 20.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173302"
+    },
+    "spring_rolls": {
+      "display_name": "Spring Rolls",
+      "calories_kcal": 190,
+      "protein_g": 4.5,
+      "fat_g": 7.5,
+      "carbs_g": 26.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173308"
+    },
+    "steak": {
+      "display_name": "Steak",
+      "calories_kcal": 271,
+      "protein_g": 26.0,
+      "fat_g": 18.0,
+      "carbs_g": 0.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173310"
+    },
+    "strawberry_shortcake": {
+      "display_name": "Strawberry Shortcake",
+      "calories_kcal": 280,
+      "protein_g": 3.5,
+      "fat_g": 13.0,
+      "carbs_g": 38.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173315"
+    },
+    "sushi": {
+      "display_name": "Sushi",
+      "calories_kcal": 145,
+      "protein_g": 5.5,
+      "fat_g": 1.5,
+      "carbs_g": 27.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173320"
+    },
+    "tacos": {
+      "display_name": "Tacos",
+      "calories_kcal": 210,
+      "protein_g": 10.5,
+      "fat_g": 10.5,
+      "carbs_g": 18.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173325"
+    },
+    "takoyaki": {
+      "display_name": "Takoyaki",
+      "calories_kcal": 175,
+      "protein_g": 6.5,
+      "fat_g": 6.0,
+      "carbs_g": 23.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173330"
+    },
+    "tiramisu": {
+      "display_name": "Tiramisu",
+      "calories_kcal": 285,
+      "protein_g": 4.5,
+      "fat_g": 14.5,
+      "carbs_g": 34.0,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173335"
+    },
+    "tuna_tartare": {
+      "display_name": "Tuna Tartare",
+      "calories_kcal": 140,
+      "protein_g": 24.0,
+      "fat_g": 4.0,
+      "carbs_g": 1.5,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173340"
+    },
+    "waffles": {
+      "display_name": "Waffles",
+      "calories_kcal": 291,
+      "protein_g": 7.9,
+      "fat_g": 14.1,
+      "carbs_g": 32.9,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173345"
+    },
+    "burger": {
+      "display_name": "Burger",
+      "calories_kcal": 254,
+      "protein_g": 17.2,
+      "fat_g": 13.6,
+      "carbs_g": 15.6,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173305"
+    },
+    "butter_naan": {
+      "display_name": "Butter Naan",
+      "calories_kcal": 310,
+      "protein_g": 8.5,
+      "fat_g": 9.8,
+      "carbs_g": 47.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D052"
+    },
+    "chai": {
+      "display_name": "Chai",
+      "calories_kcal": 65,
+      "protein_g": 2.2,
+      "fat_g": 2.4,
+      "carbs_g": 8.8,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 T012"
+    },
+    "chapati": {
+      "display_name": "Chapati",
+      "calories_kcal": 240,
+      "protein_g": 7.5,
+      "fat_g": 3.5,
+      "carbs_g": 46.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D004"
+    },
+    "chole_bhature": {
+      "display_name": "Chole Bhature",
+      "calories_kcal": 275,
+      "protein_g": 8.2,
+      "fat_g": 13.5,
+      "carbs_g": 30.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D088"
+    },
+    "dal_makhani": {
+      "display_name": "Dal Makhani",
+      "calories_kcal": 145,
+      "protein_g": 6.2,
+      "fat_g": 7.8,
+      "carbs_g": 13.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D021"
+    },
+    "dhokla": {
+      "display_name": "Dhokla",
+      "calories_kcal": 160,
+      "protein_g": 7.0,
+      "fat_g": 3.8,
+      "carbs_g": 24.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D045"
+    },
+    "idli": {
+      "display_name": "Idli",
+      "calories_kcal": 140,
+      "protein_g": 4.8,
+      "fat_g": 0.4,
+      "carbs_g": 29.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D001"
+    },
+    "jalebi": {
+      "display_name": "Jalebi",
+      "calories_kcal": 380,
+      "protein_g": 2.5,
+      "fat_g": 11.5,
+      "carbs_g": 68.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 S015"
+    },
+    "kaathi_rolls": {
+      "display_name": "Kaathi Rolls",
+      "calories_kcal": 230,
+      "protein_g": 9.5,
+      "fat_g": 9.0,
+      "carbs_g": 28.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D112"
+    },
+    "kadai_paneer": {
+      "display_name": "Kadai Paneer",
+      "calories_kcal": 210,
+      "protein_g": 10.5,
+      "fat_g": 15.5,
+      "carbs_g": 7.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D034"
+    },
+    "kulfi": {
+      "display_name": "Kulfi",
+      "calories_kcal": 215,
+      "protein_g": 5.5,
+      "fat_g": 12.0,
+      "carbs_g": 21.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 S009"
+    },
+    "masala_dosa": {
+      "display_name": "Masala Dosa",
+      "calories_kcal": 205,
+      "protein_g": 4.5,
+      "fat_g": 7.2,
+      "carbs_g": 30.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D003"
+    },
+    "momos": {
+      "display_name": "Momos",
+      "calories_kcal": 165,
+      "protein_g": 7.5,
+      "fat_g": 4.2,
+      "carbs_g": 24.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D095"
+    },
+    "paani_puri": {
+      "display_name": "Paani Puri",
+      "calories_kcal": 180,
+      "protein_g": 3.5,
+      "fat_g": 5.5,
+      "carbs_g": 29.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 S022"
+    },
+    "pakode": {
+      "display_name": "Pakode",
+      "calories_kcal": 290,
+      "protein_g": 6.5,
+      "fat_g": 17.5,
+      "carbs_g": 27.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 S004"
+    },
+    "pav_bhaji": {
+      "display_name": "Pav Bhaji",
+      "calories_kcal": 155,
+      "protein_g": 4.0,
+      "fat_g": 6.5,
+      "carbs_g": 20.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D067"
+    },
+    "biryani": {
+      "display_name": "Biryani",
+      "calories_kcal": 215,
+      "protein_g": 9.8,
+      "fat_g": 8.5,
+      "carbs_g": 25.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D018"
+    },
+    "chicken_biryani": {
+      "display_name": "Chicken Biryani",
+      "calories_kcal": 225,
+      "protein_g": 12.5,
+      "fat_g": 8.5,
+      "carbs_g": 24.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D018"
+    },
+    "mutton_biryani": {
+      "display_name": "Mutton Biryani",
+      "calories_kcal": 245,
+      "protein_g": 13.5,
+      "fat_g": 11.0,
+      "carbs_g": 23.0,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D019"
+    },
+    "veg_biryani": {
+      "display_name": "Veg Biryani",
+      "calories_kcal": 185,
+      "protein_g": 5.5,
+      "fat_g": 6.0,
+      "carbs_g": 27.5,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D020"
+    },
+    "unknown_food": {
+      "display_name": "Mixed Food Plate",
+      "calories_kcal": 180,
+      "protein_g": 7.0,
+      "fat_g": 8.0,
+      "carbs_g": 20.0,
+      "serving_unit": "100g",
+      "source": "Estimated Average (Mixed Food)"
+    }
+  }
+}

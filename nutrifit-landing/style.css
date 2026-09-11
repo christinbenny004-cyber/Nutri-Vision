@@ -1,0 +1,487 @@
+/* ==========================================================
+   NutriVision — Landing Page Styles
+   Palette:
+     Cream: #FAF8ED
+     Dark Olive Green: #3D4A2A
+     Soft Lavender / Lilac: #D9C9F0
+     Lime Green: #D4EE8F
+     Muted: #717A63
+   ========================================================== */
+
+:root {
+  --bg-cream: #FAF8ED;
+  --color-dark-olive: #3D4A2A;
+  --color-lavender: #D9C9F0;
+  --color-lime: #D4EE8F;
+  --color-muted: #717A63;
+  --color-muted-light: #8E9882;
+  
+  --font-main: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --radius-pill: 9999px;
+  --radius-card: 28px;
+  --radius-inner: 22px;
+  
+  --shadow-soft: 0 16px 36px rgba(61, 74, 42, 0.08);
+  --shadow-float: 0 22px 48px rgba(61, 74, 42, 0.12);
+  --shadow-pill: 0 4px 12px rgba(61, 74, 42, 0.06);
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  color: var(--color-dark-olive);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Accent Edge Borders (Top & Bottom of page) */
+.page-border-top,
+.page-border-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: var(--color-lime);
+  z-index: 999;
+}
+
+.page-border-top {
+  top: 0;
+}
+
+.page-border-bottom {
+  bottom: 0;
+}
+
+/* Main Container Wrapper */
+.page-wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.75rem 2rem 3rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ==========================================================
+   HEADER & NAVIGATION
+   ========================================================== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0 2rem;
+  position: relative;
+  z-index: 50;
+}
+
+/* Brand Logo (Top-Left) */
+.brand-logo {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.brand-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-dark-olive);
+  letter-spacing: -0.01em;
+  font-family: var(--font-main);
+  transition: opacity 0.2s ease;
+}
+
+.brand-text:hover {
+  opacity: 0.85;
+}
+
+/* Desktop Navigation */
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.nav-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.45rem;
+  background-color: var(--color-lime);
+  color: var(--color-dark-olive);
+  font-family: var(--font-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pill);
+  border: 1px solid rgba(61, 74, 42, 0.05);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(61, 74, 42, 0.12);
+  background-color: #def598;
+}
+
+.nav-pill-btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile Hamburger Toggle */
+.hamburger-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-lime);
+  border: none;
+  cursor: pointer;
+  padding: 0.6rem;
+  z-index: 60;
+  box-shadow: var(--shadow-pill);
+}
+
+.hamburger-line {
+  width: 20px;
+  height: 2.5px;
+  background-color: var(--color-dark-olive);
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+.hamburger-toggle.active .hamburger-line:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.hamburger-toggle.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-toggle.active .hamburger-line:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Mobile Drawer Overlay */
+.mobile-nav-drawer {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(61, 74, 42, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobile-nav-drawer.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-nav-content {
+  background-color: var(--bg-cream);
+  width: 78%;
+  max-width: 320px;
+  height: 100%;
+  padding: 5rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-nav-drawer.open .mobile-nav-content {
+  transform: translateX(0);
+}
+
+.mobile-nav-content .nav-pill-btn {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* ==========================================================
+   HERO SECTION (Asymmetric Two-Column Layout)
+   ========================================================== */
+.hero-section {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 4.5rem;
+  padding: 1.5rem 0 3rem;
+  position: relative;
+  flex: 1;
+}
+
+/* --- Left Column: Layered Collage --- */
+.hero-visual-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 3rem 1rem;
+}
+
+.collage-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+}
+
+/* Background Accent Shape (Large Lavender Rectangle) */
+.lavender-accent-rect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 88%;
+  height: 88%;
+  background-color: var(--color-lavender);
+  border-radius: var(--radius-card);
+  z-index: 1;
+  transition: transform 0.4s ease;
+}
+
+/* Forefront Layer (Breakfast Bowl Photo) */
+.breakfast-bowl-img-wrap {
+  position: absolute;
+  top: 14%;
+  left: 14%;
+  width: 88%;
+  height: 88%;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.breakfast-bowl-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collage-wrapper:hover .breakfast-bowl-img-wrap {
+  transform: translate(4px, 4px) scale(1.02);
+  box-shadow: 0 28px 56px rgba(61, 74, 42, 0.16);
+}
+
+.collage-wrapper:hover .lavender-accent-rect {
+  transform: translate(-3px, -3px);
+}
+
+/* --- Right Column: Typography & Badges --- */
+.hero-content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding-right: 1.5rem;
+}
+
+/* Small Abstract Organic Blob Icon (Flower / Leaf cutout shape) */
+.organic-blob-icon-wrap {
+  margin-bottom: 1.25rem;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.organic-blob-svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-dark-olive);
+}
+
+/* Large Bold Heading */
+.hero-heading {
+  font-size: clamp(2.75rem, 4.8vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--color-dark-olive);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.9rem;
+}
+
+.hero-heading-line {
+  display: block;
+}
+
+/* Subheading */
+.hero-subheading {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 500;
+  color: var(--color-muted);
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+
+/* Decorative Lime Circle with Dark Star */
+.decorative-star-circle-wrap {
+  position: relative;
+  align-self: flex-start;
+  margin-top: 1rem;
+  margin-left: auto;
+  margin-right: 2rem;
+}
+
+.decorative-star-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--color-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(61, 74, 42, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.decorative-star-circle:hover {
+  transform: rotate(45deg) scale(1.08);
+  box-shadow: 0 10px 24px rgba(61, 74, 42, 0.14);
+}
+
+.star-icon-svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--color-dark-olive);
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (Mobile-First / Breakpoints)
+   ========================================================== */
+
+/* Tablets & Small Laptops (under 1024px) */
+@media (max-width: 1024px) {
+  .page-wrapper {
+    padding: 1.5rem 1.5rem 2.5rem;
+  }
+
+  .hero-section {
+    gap: 2.5rem;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-heading {
+    font-size: 2.8rem;
+  }
+
+  .decorative-star-circle-wrap {
+    margin-right: 0.5rem;
+  }
+}
+
+/* Mobile Screens (under 768px) */
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .hamburger-toggle {
+    display: flex;
+  }
+
+  .page-wrapper {
+    padding: 1.25rem 1.25rem 2rem;
+  }
+
+  .site-header {
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+    padding: 0 0 2rem;
+  }
+
+  /* Image Column centered on mobile */
+  .hero-visual-col {
+    order: 1;
+    padding: 1rem 0;
+  }
+
+  .collage-wrapper {
+    max-width: 340px;
+  }
+
+  /* Content Column */
+  .hero-content-col {
+    order: 2;
+    align-items: center;
+    padding-right: 0;
+  }
+
+  .organic-blob-icon-wrap {
+    margin-bottom: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-heading {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  .hero-subheading {
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .decorative-star-circle-wrap {
+    align-self: center;
+    margin: 0.5rem auto 0;
+  }
+
+  .decorative-star-circle {
+    width: 58px;
+    height: 58px;
+  }
+
+  .star-icon-svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Extra Small Screens (under 420px) */
+@media (max-width: 420px) {
+  .hero-heading {
+    font-size: 2.15rem;
+  }
+
+  .collage-wrapper {
+    max-width: 290px;
+  }
+}

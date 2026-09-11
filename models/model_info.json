@@ -1,0 +1,34 @@
+{
+  "system_version": "v0.3.0",
+  "pipeline_type": "Two-Stage Localization and Fine-Grained Classification",
+  "detector": {
+    "model_name": "nutrivis_food_detector_v2",
+    "architecture": "YOLOv8n",
+    "weights_file": "models/detector/nutrivis_food_detector_v2.pt",
+    "role": "Class-agnostic food region localization",
+    "num_classes": 1,
+    "classes": ["food"],
+    "input_size": 640,
+    "inference_params": {
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.45
+    }
+  },
+  "classifier": {
+    "model_name": "vit-food-expanded",
+    "architecture": "ViTForImageClassification (google/vit-base-patch16-224 backbone)",
+    "weights_directory": "models/classifier",
+    "role": "Fine-grained food classification with top-5 alternatives",
+    "num_classes": 118,
+    "input_size": [224, 224],
+    "taxonomy": {
+      "base_classes": 101,
+      "regional_expansion": 17,
+      "source_taxonomies": ["Food-101", "rajistics/indian_food_images", "IFCT 2017"]
+    },
+    "inference_params": {
+      "confidence_threshold": 0.50,
+      "fallback_label": "Unknown Food"
+    }
+  }
+}
