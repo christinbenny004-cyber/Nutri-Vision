@@ -1,0 +1,11 @@
+{
+  "embedding_backend": "tfidf-dense-fallback",
+  "embedding_model": "tfidf-word-char-l2",
+  "embedding_dim": 5291,
+  "num_documents": 122,
+  "built_at": "2026-12-17T12:03:22.598994+00:00",
+  "sources": [
+    "backend\\src\\data\\nutrition_lookup_table.json",
+    "dataset\\taxonomy\\master_taxonomy.json"
+  ]
+}

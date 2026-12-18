@@ -6,7 +6,9 @@ from pathlib import Path
 from tqdm import tqdm
 
 # --- CONFIGURATION ---
-USDA_API_KEY = "7c7sGHV5Tl5fg1vh6oqWeye3HdkMFDdFIFRsi0iH"
+USDA_API_KEY = os.getenv("USDA_API_KEY", "").strip()
+if not USDA_API_KEY:
+    raise RuntimeError("USDA_API_KEY environment variable is required. Set it in .env before running.")
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 CONFIG_PATH = BASE_DIR / "models" / "classifier" / "config.json"
 OUTPUT_PATH = BASE_DIR / "backend" / "src" / "data" / "nutrition_lookup_table.json"

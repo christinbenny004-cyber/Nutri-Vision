@@ -1,0 +1,2853 @@
+[
+  {
+    "id": "apple_pie",
+    "display_name": "Apple Pie",
+    "aliases": [
+      "apple pie",
+      "apple_pie"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Pastries & Sweets",
+    "nutrition": {
+      "calories_kcal": 237.0,
+      "protein_g": 1.9,
+      "fat_g": 11.0,
+      "carbs_g": 34.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 170940"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Apple Pie | Aliases: apple pie, apple_pie | Cuisine: Bakery & Desserts | Category: Pastries & Sweets"
+  },
+  {
+    "id": "baby_back_ribs",
+    "display_name": "Baby Back Ribs",
+    "aliases": [
+      "baby back ribs",
+      "baby_back_ribs"
+    ],
+    "cuisine": "American",
+    "category": "Barbecue & Meat",
+    "nutrition": {
+      "calories_kcal": 336.0,
+      "protein_g": 15.8,
+      "fat_g": 29.9,
+      "carbs_g": 0.9,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173405"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Baby Back Ribs | Aliases: baby back ribs, baby_back_ribs | Cuisine: American | Category: Barbecue & Meat"
+  },
+  {
+    "id": "baklava",
+    "display_name": "Baklava",
+    "aliases": [
+      "baklava"
+    ],
+    "cuisine": "French & European",
+    "category": "Middle Eastern",
+    "nutrition": {
+      "calories_kcal": 440.0,
+      "protein_g": 6.6,
+      "fat_g": 29.3,
+      "carbs_g": 37.6,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 2708044"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Baklava | Aliases: baklava | Cuisine: French & European | Category: Middle Eastern"
+  },
+  {
+    "id": "beef_carpaccio",
+    "display_name": "Beef Carpaccio",
+    "aliases": [
+      "beef carpaccio",
+      "beef_carpaccio"
+    ],
+    "cuisine": "French & European",
+    "category": "Beef & Charcuterie",
+    "nutrition": {
+      "calories_kcal": 180.0,
+      "protein_g": 22.0,
+      "fat_g": 9.5,
+      "carbs_g": 1.2,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 170457"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Beef Carpaccio | Aliases: beef carpaccio, beef_carpaccio | Cuisine: French & European | Category: Beef & Charcuterie"
+  },
+  {
+    "id": "beef_tartare",
+    "display_name": "Beef Tartare",
+    "aliases": [
+      "beef tartare",
+      "beef_tartare"
+    ],
+    "cuisine": "French & European",
+    "category": "Beef & Charcuterie",
+    "nutrition": {
+      "calories_kcal": 175.0,
+      "protein_g": 21.5,
+      "fat_g": 9.8,
+      "carbs_g": 0.8,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 170458"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Beef Tartare | Aliases: beef tartare, beef_tartare | Cuisine: French & European | Category: Beef & Charcuterie"
+  },
+  {
+    "id": "beet_salad",
+    "display_name": "Beet Salad",
+    "aliases": [
+      "beet salad",
+      "beet_salad"
+    ],
+    "cuisine": "French & European",
+    "category": "Salads",
+    "nutrition": {
+      "calories_kcal": 65.0,
+      "protein_g": 1.5,
+      "fat_g": 2.5,
+      "carbs_g": 9.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 2710071"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Beet Salad | Aliases: beet salad, beet_salad | Cuisine: French & European | Category: Salads"
+  },
+  {
+    "id": "beignets",
+    "display_name": "Beignets",
+    "aliases": [
+      "beignets"
+    ],
+    "cuisine": "French & European",
+    "category": "Classic French",
+    "nutrition": {
+      "calories_kcal": 360.0,
+      "protein_g": 6.5,
+      "fat_g": 15.0,
+      "carbs_g": 49.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172905"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Beignets | Aliases: beignets | Cuisine: French & European | Category: Classic French"
+  },
+  {
+    "id": "bibimbap",
+    "display_name": "Bibimbap",
+    "aliases": [
+      "bibimbap"
+    ],
+    "cuisine": "Chinese & East Asian",
+    "category": "Rice & Dim Sum",
+    "nutrition": {
+      "calories_kcal": 145.0,
+      "protein_g": 6.5,
+      "fat_g": 4.2,
+      "carbs_g": 20.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172910"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Bibimbap | Aliases: bibimbap | Cuisine: Chinese & East Asian | Category: Rice & Dim Sum"
+  },
+  {
+    "id": "bread_pudding",
+    "display_name": "Bread Pudding",
+    "aliases": [
+      "bread pudding",
+      "bread_pudding"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Pastries & Sweets",
+    "nutrition": {
+      "calories_kcal": 245.0,
+      "protein_g": 5.2,
+      "fat_g": 8.5,
+      "carbs_g": 37.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172912"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Bread Pudding | Aliases: bread pudding, bread_pudding | Cuisine: Bakery & Desserts | Category: Pastries & Sweets"
+  },
+  {
+    "id": "breakfast_burrito",
+    "display_name": "Breakfast Burrito",
+    "aliases": [
+      "breakfast burrito",
+      "breakfast_burrito"
+    ],
+    "cuisine": "American",
+    "category": "Breakfast",
+    "nutrition": {
+      "calories_kcal": 230.0,
+      "protein_g": 10.5,
+      "fat_g": 11.5,
+      "carbs_g": 21.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173420"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Breakfast Burrito | Aliases: breakfast burrito, breakfast_burrito | Cuisine: American | Category: Breakfast"
+  },
+  {
+    "id": "bruschetta",
+    "display_name": "Bruschetta",
+    "aliases": [
+      "bruschetta"
+    ],
+    "cuisine": "Italian",
+    "category": "Risotto & Appetizers",
+    "nutrition": {
+      "calories_kcal": 171.0,
+      "protein_g": 4.3,
+      "fat_g": 7.6,
+      "carbs_g": 21.3,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172915"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Bruschetta | Aliases: bruschetta | Cuisine: Italian | Category: Risotto & Appetizers"
+  },
+  {
+    "id": "caesar_salad",
+    "display_name": "Caesar Salad",
+    "aliases": [
+      "caesar salad",
+      "caesar_salad"
+    ],
+    "cuisine": "French & European",
+    "category": "Salads",
+    "nutrition": {
+      "calories_kcal": 140.0,
+      "protein_g": 3.2,
+      "fat_g": 12.0,
+      "carbs_g": 5.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172920"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Caesar Salad | Aliases: caesar salad, caesar_salad | Cuisine: French & European | Category: Salads"
+  },
+  {
+    "id": "cannoli",
+    "display_name": "Cannoli",
+    "aliases": [
+      "cannoli"
+    ],
+    "cuisine": "Italian",
+    "category": "Desserts",
+    "nutrition": {
+      "calories_kcal": 340.0,
+      "protein_g": 5.8,
+      "fat_g": 16.5,
+      "carbs_g": 42.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172925"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Cannoli | Aliases: cannoli | Cuisine: Italian | Category: Desserts"
+  },
+  {
+    "id": "caprese_salad",
+    "display_name": "Caprese Salad",
+    "aliases": [
+      "caprese salad",
+      "caprese_salad"
+    ],
+    "cuisine": "Italian",
+    "category": "Risotto & Appetizers",
+    "nutrition": {
+      "calories_kcal": 155.0,
+      "protein_g": 7.5,
+      "fat_g": 12.5,
+      "carbs_g": 3.2,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172930"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Caprese Salad | Aliases: caprese salad, caprese_salad | Cuisine: Italian | Category: Risotto & Appetizers"
+  },
+  {
+    "id": "carrot_cake",
+    "display_name": "Carrot Cake",
+    "aliases": [
+      "carrot cake",
+      "carrot_cake"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Cakes",
+    "nutrition": {
+      "calories_kcal": 395.0,
+      "protein_g": 4.2,
+      "fat_g": 19.5,
+      "carbs_g": 51.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172935"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Carrot Cake | Aliases: carrot cake, carrot_cake | Cuisine: Bakery & Desserts | Category: Cakes"
+  },
+  {
+    "id": "ceviche",
+    "display_name": "Ceviche",
+    "aliases": [
+      "ceviche"
+    ],
+    "cuisine": "Mexican & Latin American",
+    "category": "Dips & Seafood",
+    "nutrition": {
+      "calories_kcal": 95.0,
+      "protein_g": 14.5,
+      "fat_g": 1.5,
+      "carbs_g": 5.8,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172940"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Ceviche | Aliases: ceviche | Cuisine: Mexican & Latin American | Category: Dips & Seafood"
+  },
+  {
+    "id": "cheesecake",
+    "display_name": "Cheesecake",
+    "aliases": [
+      "cheesecake"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Cakes",
+    "nutrition": {
+      "calories_kcal": 321.0,
+      "protein_g": 5.5,
+      "fat_g": 22.5,
+      "carbs_g": 25.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172945"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Cheesecake | Aliases: cheesecake | Cuisine: Bakery & Desserts | Category: Cakes"
+  },
+  {
+    "id": "cheese_plate",
+    "display_name": "Cheese Plate",
+    "aliases": [
+      "cheese plate",
+      "cheese_plate"
+    ],
+    "cuisine": "French & European",
+    "category": "Beef & Charcuterie",
+    "nutrition": {
+      "calories_kcal": 380.0,
+      "protein_g": 24.0,
+      "fat_g": 31.0,
+      "carbs_g": 2.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172950"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Cheese Plate | Aliases: cheese plate, cheese_plate | Cuisine: French & European | Category: Beef & Charcuterie"
+  },
+  {
+    "id": "chicken_curry",
+    "display_name": "Chicken Curry",
+    "aliases": [
+      "chicken curry",
+      "chicken_curry"
+    ],
+    "cuisine": "Indian",
+    "category": "Curries & Gravies",
+    "nutrition": {
+      "calories_kcal": 135.0,
+      "protein_g": 13.5,
+      "fat_g": 6.8,
+      "carbs_g": 4.8,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172955"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chicken Curry | Aliases: chicken curry, chicken_curry | Cuisine: Indian | Category: Curries & Gravies"
+  },
+  {
+    "id": "chicken_quesadilla",
+    "display_name": "Chicken Quesadilla",
+    "aliases": [
+      "chicken quesadilla",
+      "chicken_quesadilla"
+    ],
+    "cuisine": "Mexican & Latin American",
+    "category": "Main Dishes",
+    "nutrition": {
+      "calories_kcal": 265.0,
+      "protein_g": 14.5,
+      "fat_g": 13.5,
+      "carbs_g": 21.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172960"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chicken Quesadilla | Aliases: chicken quesadilla, chicken_quesadilla | Cuisine: Mexican & Latin American | Category: Main Dishes"
+  },
+  {
+    "id": "chicken_wings",
+    "display_name": "Chicken Wings",
+    "aliases": [
+      "chicken wings",
+      "chicken_wings"
+    ],
+    "cuisine": "American",
+    "category": "Barbecue & Meat",
+    "nutrition": {
+      "calories_kcal": 290.0,
+      "protein_g": 24.5,
+      "fat_g": 20.5,
+      "carbs_g": 0.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172965"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chicken Wings | Aliases: chicken wings, chicken_wings | Cuisine: American | Category: Barbecue & Meat"
+  },
+  {
+    "id": "chocolate_cake",
+    "display_name": "Chocolate Cake",
+    "aliases": [
+      "chocolate cake",
+      "chocolate_cake"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Cakes",
+    "nutrition": {
+      "calories_kcal": 370.0,
+      "protein_g": 4.8,
+      "fat_g": 16.0,
+      "carbs_g": 53.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172970"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chocolate Cake | Aliases: chocolate cake, chocolate_cake | Cuisine: Bakery & Desserts | Category: Cakes"
+  },
+  {
+    "id": "chocolate_mousse",
+    "display_name": "Chocolate Mousse",
+    "aliases": [
+      "chocolate mousse",
+      "chocolate_mousse"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Pastries & Sweets",
+    "nutrition": {
+      "calories_kcal": 225.0,
+      "protein_g": 4.2,
+      "fat_g": 15.0,
+      "carbs_g": 18.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172975"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chocolate Mousse | Aliases: chocolate mousse, chocolate_mousse | Cuisine: Bakery & Desserts | Category: Pastries & Sweets"
+  },
+  {
+    "id": "churros",
+    "display_name": "Churros",
+    "aliases": [
+      "churros"
+    ],
+    "cuisine": "Mexican & Latin American",
+    "category": "Desserts",
+    "nutrition": {
+      "calories_kcal": 380.0,
+      "protein_g": 4.5,
+      "fat_g": 20.0,
+      "carbs_g": 46.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172980"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Churros | Aliases: churros | Cuisine: Mexican & Latin American | Category: Desserts"
+  },
+  {
+    "id": "clam_chowder",
+    "display_name": "Clam Chowder",
+    "aliases": [
+      "clam chowder",
+      "clam_chowder"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 85.0,
+      "protein_g": 3.8,
+      "fat_g": 3.5,
+      "carbs_g": 9.8,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172985"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Clam Chowder | Aliases: clam chowder, clam_chowder | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "club_sandwich",
+    "display_name": "Club Sandwich",
+    "aliases": [
+      "club sandwich",
+      "club_sandwich"
+    ],
+    "cuisine": "American",
+    "category": "Burgers & Sandwiches",
+    "nutrition": {
+      "calories_kcal": 215.0,
+      "protein_g": 12.5,
+      "fat_g": 9.5,
+      "carbs_g": 20.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172990"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Club Sandwich | Aliases: club sandwich, club_sandwich | Cuisine: American | Category: Burgers & Sandwiches"
+  },
+  {
+    "id": "crab_cakes",
+    "display_name": "Crab Cakes",
+    "aliases": [
+      "crab cakes",
+      "crab_cakes"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 175.0,
+      "protein_g": 14.0,
+      "fat_g": 9.0,
+      "carbs_g": 9.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172995"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Crab Cakes | Aliases: crab cakes, crab_cakes | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "creme_brulee",
+    "display_name": "Creme Brulee",
+    "aliases": [
+      "creme brulee",
+      "creme_brulee",
+      "crème brûlée"
+    ],
+    "cuisine": "French & European",
+    "category": "Classic French",
+    "nutrition": {
+      "calories_kcal": 295.0,
+      "protein_g": 4.0,
+      "fat_g": 22.0,
+      "carbs_g": 20.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173000"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Creme Brulee | Aliases: creme brulee, creme_brulee, crème brûlée | Cuisine: French & European | Category: Classic French"
+  },
+  {
+    "id": "croque_madame",
+    "display_name": "Croque Madame",
+    "aliases": [
+      "croque madame",
+      "croque_madame"
+    ],
+    "cuisine": "French & European",
+    "category": "Classic French",
+    "nutrition": {
+      "calories_kcal": 280.0,
+      "protein_g": 13.5,
+      "fat_g": 16.5,
+      "carbs_g": 19.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173005"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Croque Madame | Aliases: croque madame, croque_madame | Cuisine: French & European | Category: Classic French"
+  },
+  {
+    "id": "cup_cakes",
+    "display_name": "Cupcakes",
+    "aliases": [
+      "cup cake",
+      "cup cakes",
+      "cup_cake",
+      "cup_cakes",
+      "cupcake",
+      "cupcakes"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Pastries & Sweets",
+    "nutrition": {
+      "calories_kcal": 385.0,
+      "protein_g": 3.5,
+      "fat_g": 17.5,
+      "carbs_g": 54.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173010"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Cupcakes | Aliases: cup cake, cup cakes, cup_cake, cup_cakes, cupcake, cupcakes | Cuisine: Bakery & Desserts | Category: Pastries & Sweets"
+  },
+  {
+    "id": "deviled_eggs",
+    "display_name": "Deviled Eggs",
+    "aliases": [
+      "deviled eggs",
+      "deviled_eggs"
+    ],
+    "cuisine": "American",
+    "category": "Breakfast",
+    "nutrition": {
+      "calories_kcal": 195.0,
+      "protein_g": 10.5,
+      "fat_g": 16.0,
+      "carbs_g": 1.8,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173015"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Deviled Eggs | Aliases: deviled eggs, deviled_eggs | Cuisine: American | Category: Breakfast"
+  },
+  {
+    "id": "donuts",
+    "display_name": "Donuts",
+    "aliases": [
+      "donuts"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Pastries & Sweets",
+    "nutrition": {
+      "calories_kcal": 420.0,
+      "protein_g": 5.0,
+      "fat_g": 22.0,
+      "carbs_g": 50.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173020"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Donuts | Aliases: donuts | Cuisine: Bakery & Desserts | Category: Pastries & Sweets"
+  },
+  {
+    "id": "dumplings",
+    "display_name": "Dumplings",
+    "aliases": [
+      "dumplings"
+    ],
+    "cuisine": "Chinese & East Asian",
+    "category": "Rice & Dim Sum",
+    "nutrition": {
+      "calories_kcal": 180.0,
+      "protein_g": 8.5,
+      "fat_g": 6.0,
+      "carbs_g": 23.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173025"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Dumplings | Aliases: dumplings | Cuisine: Chinese & East Asian | Category: Rice & Dim Sum"
+  },
+  {
+    "id": "edamame",
+    "display_name": "Edamame",
+    "aliases": [
+      "edamame"
+    ],
+    "cuisine": "Japanese",
+    "category": "Appetizers & Sides",
+    "nutrition": {
+      "calories_kcal": 122.0,
+      "protein_g": 11.9,
+      "fat_g": 5.2,
+      "carbs_g": 8.9,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173030"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Edamame | Aliases: edamame | Cuisine: Japanese | Category: Appetizers & Sides"
+  },
+  {
+    "id": "eggs_benedict",
+    "display_name": "Eggs Benedict",
+    "aliases": [
+      "eggs benedict",
+      "eggs_benedict"
+    ],
+    "cuisine": "American",
+    "category": "Breakfast",
+    "nutrition": {
+      "calories_kcal": 230.0,
+      "protein_g": 11.5,
+      "fat_g": 16.0,
+      "carbs_g": 10.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173035"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Eggs Benedict | Aliases: eggs benedict, eggs_benedict | Cuisine: American | Category: Breakfast"
+  },
+  {
+    "id": "escargots",
+    "display_name": "Escargots",
+    "aliases": [
+      "escargots"
+    ],
+    "cuisine": "French & European",
+    "category": "Classic French",
+    "nutrition": {
+      "calories_kcal": 90.0,
+      "protein_g": 16.0,
+      "fat_g": 1.4,
+      "carbs_g": 2.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173040"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Escargots | Aliases: escargots | Cuisine: French & European | Category: Classic French"
+  },
+  {
+    "id": "falafel",
+    "display_name": "Falafel",
+    "aliases": [
+      "falafel"
+    ],
+    "cuisine": "French & European",
+    "category": "Middle Eastern",
+    "nutrition": {
+      "calories_kcal": 333.0,
+      "protein_g": 13.3,
+      "fat_g": 17.8,
+      "carbs_g": 31.8,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173045"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Falafel | Aliases: falafel | Cuisine: French & European | Category: Middle Eastern"
+  },
+  {
+    "id": "filet_mignon",
+    "display_name": "Filet Mignon",
+    "aliases": [
+      "filet mignon",
+      "filet_mignon"
+    ],
+    "cuisine": "American",
+    "category": "Barbecue & Meat",
+    "nutrition": {
+      "calories_kcal": 267.0,
+      "protein_g": 26.0,
+      "fat_g": 17.5,
+      "carbs_g": 0.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173050"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Filet Mignon | Aliases: filet mignon, filet_mignon | Cuisine: American | Category: Barbecue & Meat"
+  },
+  {
+    "id": "fish_and_chips",
+    "display_name": "Fish and Chips",
+    "aliases": [
+      "fish and chips",
+      "fish n chips",
+      "fish_and_chips",
+      "fish_n_chips"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 215.0,
+      "protein_g": 11.0,
+      "fat_g": 10.5,
+      "carbs_g": 19.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173055"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Fish and Chips | Aliases: fish and chips, fish n chips, fish_and_chips, fish_n_chips | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "foie_gras",
+    "display_name": "Foie Gras",
+    "aliases": [
+      "foie gras",
+      "foie_gras"
+    ],
+    "cuisine": "French & European",
+    "category": "Classic French",
+    "nutrition": {
+      "calories_kcal": 462.0,
+      "protein_g": 11.4,
+      "fat_g": 43.8,
+      "carbs_g": 4.7,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173060"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Foie Gras | Aliases: foie gras, foie_gras | Cuisine: French & European | Category: Classic French"
+  },
+  {
+    "id": "french_fries",
+    "display_name": "French Fries",
+    "aliases": [
+      "chips",
+      "french fries",
+      "french_fries",
+      "fries"
+    ],
+    "cuisine": "American",
+    "category": "Sides & Fast Food",
+    "nutrition": {
+      "calories_kcal": 312.0,
+      "protein_g": 3.4,
+      "fat_g": 15.0,
+      "carbs_g": 41.4,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173065"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "French Fries | Aliases: chips, french fries, french_fries, fries | Cuisine: American | Category: Sides & Fast Food"
+  },
+  {
+    "id": "french_onion_soup",
+    "display_name": "French Onion Soup",
+    "aliases": [
+      "french onion soup",
+      "french_onion_soup"
+    ],
+    "cuisine": "French & European",
+    "category": "Classic French",
+    "nutrition": {
+      "calories_kcal": 60.0,
+      "protein_g": 3.0,
+      "fat_g": 3.2,
+      "carbs_g": 5.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173070"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "French Onion Soup | Aliases: french onion soup, french_onion_soup | Cuisine: French & European | Category: Classic French"
+  },
+  {
+    "id": "french_toast",
+    "display_name": "French Toast",
+    "aliases": [
+      "french toast",
+      "french_toast"
+    ],
+    "cuisine": "American",
+    "category": "Breakfast",
+    "nutrition": {
+      "calories_kcal": 229.0,
+      "protein_g": 7.8,
+      "fat_g": 9.3,
+      "carbs_g": 28.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 172901"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "French Toast | Aliases: french toast, french_toast | Cuisine: American | Category: Breakfast"
+  },
+  {
+    "id": "fried_calamari",
+    "display_name": "Fried Calamari",
+    "aliases": [
+      "fried calamari",
+      "fried_calamari"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 205.0,
+      "protein_g": 15.5,
+      "fat_g": 10.5,
+      "carbs_g": 12.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173075"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Fried Calamari | Aliases: fried calamari, fried_calamari | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "fried_rice",
+    "display_name": "Fried Rice",
+    "aliases": [
+      "fried rice",
+      "fried_rice"
+    ],
+    "cuisine": "Chinese & East Asian",
+    "category": "Rice & Dim Sum",
+    "nutrition": {
+      "calories_kcal": 163.0,
+      "protein_g": 3.8,
+      "fat_g": 3.5,
+      "carbs_g": 29.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173080"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Fried Rice | Aliases: fried rice, fried_rice | Cuisine: Chinese & East Asian | Category: Rice & Dim Sum"
+  },
+  {
+    "id": "frozen_yogurt",
+    "display_name": "Frozen Yogurt",
+    "aliases": [
+      "frozen yogurt",
+      "frozen_yogurt"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Pastries & Sweets",
+    "nutrition": {
+      "calories_kcal": 159.0,
+      "protein_g": 4.0,
+      "fat_g": 5.6,
+      "carbs_g": 24.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173085"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Frozen Yogurt | Aliases: frozen yogurt, frozen_yogurt | Cuisine: Bakery & Desserts | Category: Pastries & Sweets"
+  },
+  {
+    "id": "garlic_bread",
+    "display_name": "Garlic Bread",
+    "aliases": [
+      "garlic bread",
+      "garlic_bread"
+    ],
+    "cuisine": "Italian",
+    "category": "Risotto & Appetizers",
+    "nutrition": {
+      "calories_kcal": 350.0,
+      "protein_g": 8.5,
+      "fat_g": 16.5,
+      "carbs_g": 42.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173090"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Garlic Bread | Aliases: garlic bread, garlic_bread | Cuisine: Italian | Category: Risotto & Appetizers"
+  },
+  {
+    "id": "gnocchi",
+    "display_name": "Gnocchi",
+    "aliases": [
+      "gnocchi"
+    ],
+    "cuisine": "Italian",
+    "category": "Pasta",
+    "nutrition": {
+      "calories_kcal": 135.0,
+      "protein_g": 3.5,
+      "fat_g": 1.0,
+      "carbs_g": 28.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173095"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Gnocchi | Aliases: gnocchi | Cuisine: Italian | Category: Pasta"
+  },
+  {
+    "id": "greek_salad",
+    "display_name": "Greek Salad",
+    "aliases": [
+      "greek salad",
+      "greek_salad"
+    ],
+    "cuisine": "French & European",
+    "category": "Salads",
+    "nutrition": {
+      "calories_kcal": 115.0,
+      "protein_g": 3.0,
+      "fat_g": 9.5,
+      "carbs_g": 4.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173100"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Greek Salad | Aliases: greek salad, greek_salad | Cuisine: French & European | Category: Salads"
+  },
+  {
+    "id": "grilled_cheese_sandwich",
+    "display_name": "Grilled Cheese Sandwich",
+    "aliases": [
+      "grilled cheese sandwich",
+      "grilled_cheese_sandwich"
+    ],
+    "cuisine": "American",
+    "category": "Burgers & Sandwiches",
+    "nutrition": {
+      "calories_kcal": 320.0,
+      "protein_g": 11.5,
+      "fat_g": 18.0,
+      "carbs_g": 28.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173105"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Grilled Cheese Sandwich | Aliases: grilled cheese sandwich, grilled_cheese_sandwich | Cuisine: American | Category: Burgers & Sandwiches"
+  },
+  {
+    "id": "grilled_salmon",
+    "display_name": "Grilled Salmon",
+    "aliases": [
+      "grilled salmon",
+      "grilled_salmon"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 206.0,
+      "protein_g": 22.1,
+      "fat_g": 12.3,
+      "carbs_g": 0.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173110"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Grilled Salmon | Aliases: grilled salmon, grilled_salmon | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "guacamole",
+    "display_name": "Guacamole",
+    "aliases": [
+      "guacamole"
+    ],
+    "cuisine": "Mexican & Latin American",
+    "category": "Dips & Seafood",
+    "nutrition": {
+      "calories_kcal": 160.0,
+      "protein_g": 2.0,
+      "fat_g": 14.5,
+      "carbs_g": 8.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173115"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Guacamole | Aliases: guacamole | Cuisine: Mexican & Latin American | Category: Dips & Seafood"
+  },
+  {
+    "id": "gyoza",
+    "display_name": "Gyoza",
+    "aliases": [
+      "gyoza"
+    ],
+    "cuisine": "Japanese",
+    "category": "Appetizers & Sides",
+    "nutrition": {
+      "calories_kcal": 190.0,
+      "protein_g": 8.0,
+      "fat_g": 7.5,
+      "carbs_g": 22.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173120"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Gyoza | Aliases: gyoza | Cuisine: Japanese | Category: Appetizers & Sides"
+  },
+  {
+    "id": "hamburger",
+    "display_name": "Hamburger",
+    "aliases": [
+      "beef burger",
+      "beef_burger",
+      "cheeseburger",
+      "hamburger"
+    ],
+    "cuisine": "American",
+    "category": "Burgers & Sandwiches",
+    "nutrition": {
+      "calories_kcal": 254.0,
+      "protein_g": 17.2,
+      "fat_g": 13.6,
+      "carbs_g": 15.6,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173305"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Hamburger | Aliases: beef burger, beef_burger, cheeseburger, hamburger | Cuisine: American | Category: Burgers & Sandwiches"
+  },
+  {
+    "id": "hot_and_sour_soup",
+    "display_name": "Hot and Sour Soup",
+    "aliases": [
+      "hot and sour soup",
+      "hot n sour soup",
+      "hot_and_sour_soup",
+      "hot_n_sour_soup"
+    ],
+    "cuisine": "Chinese & East Asian",
+    "category": "Main Specialties",
+    "nutrition": {
+      "calories_kcal": 45.0,
+      "protein_g": 2.8,
+      "fat_g": 1.8,
+      "carbs_g": 4.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173125"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Hot and Sour Soup | Aliases: hot and sour soup, hot n sour soup, hot_and_sour_soup, hot_n_sour_soup | Cuisine: Chinese & East Asian | Category: Main Specialties"
+  },
+  {
+    "id": "hot_dog",
+    "display_name": "Hot Dog",
+    "aliases": [
+      "hot dog",
+      "hot_dog"
+    ],
+    "cuisine": "American",
+    "category": "Burgers & Sandwiches",
+    "nutrition": {
+      "calories_kcal": 290.0,
+      "protein_g": 10.5,
+      "fat_g": 26.0,
+      "carbs_g": 2.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173130"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Hot Dog | Aliases: hot dog, hot_dog | Cuisine: American | Category: Burgers & Sandwiches"
+  },
+  {
+    "id": "huevos_rancheros",
+    "display_name": "Huevos Rancheros",
+    "aliases": [
+      "huevos rancheros",
+      "huevos_rancheros"
+    ],
+    "cuisine": "Mexican & Latin American",
+    "category": "Main Dishes",
+    "nutrition": {
+      "calories_kcal": 165.0,
+      "protein_g": 8.0,
+      "fat_g": 9.5,
+      "carbs_g": 12.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173135"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Huevos Rancheros | Aliases: huevos rancheros, huevos_rancheros | Cuisine: Mexican & Latin American | Category: Main Dishes"
+  },
+  {
+    "id": "hummus",
+    "display_name": "Hummus",
+    "aliases": [
+      "hummus"
+    ],
+    "cuisine": "French & European",
+    "category": "Middle Eastern",
+    "nutrition": {
+      "calories_kcal": 166.0,
+      "protein_g": 7.9,
+      "fat_g": 9.6,
+      "carbs_g": 14.3,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173140"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Hummus | Aliases: hummus | Cuisine: French & European | Category: Middle Eastern"
+  },
+  {
+    "id": "ice_cream",
+    "display_name": "Ice Cream",
+    "aliases": [
+      "ice cream",
+      "ice_cream"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Pastries & Sweets",
+    "nutrition": {
+      "calories_kcal": 207.0,
+      "protein_g": 3.5,
+      "fat_g": 11.0,
+      "carbs_g": 23.6,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173145"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Ice Cream | Aliases: ice cream, ice_cream | Cuisine: Bakery & Desserts | Category: Pastries & Sweets"
+  },
+  {
+    "id": "lasagna",
+    "display_name": "Lasagna",
+    "aliases": [
+      "lasagna"
+    ],
+    "cuisine": "Italian",
+    "category": "Pasta",
+    "nutrition": {
+      "calories_kcal": 160.0,
+      "protein_g": 9.5,
+      "fat_g": 7.5,
+      "carbs_g": 13.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173150"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Lasagna | Aliases: lasagna | Cuisine: Italian | Category: Pasta"
+  },
+  {
+    "id": "lobster_bisque",
+    "display_name": "Lobster Bisque",
+    "aliases": [
+      "lobster bisque",
+      "lobster_bisque"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 120.0,
+      "protein_g": 5.0,
+      "fat_g": 8.5,
+      "carbs_g": 6.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173155"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Lobster Bisque | Aliases: lobster bisque, lobster_bisque | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "lobster_roll_sandwich",
+    "display_name": "Lobster Roll Sandwich",
+    "aliases": [
+      "lobster roll sandwich",
+      "lobster_roll_sandwich"
+    ],
+    "cuisine": "American",
+    "category": "Burgers & Sandwiches",
+    "nutrition": {
+      "calories_kcal": 210.0,
+      "protein_g": 14.0,
+      "fat_g": 8.5,
+      "carbs_g": 19.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173160"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Lobster Roll Sandwich | Aliases: lobster roll sandwich, lobster_roll_sandwich | Cuisine: American | Category: Burgers & Sandwiches"
+  },
+  {
+    "id": "macaroni_and_cheese",
+    "display_name": "Macaroni and Cheese",
+    "aliases": [
+      "mac and cheese",
+      "mac n cheese",
+      "mac_and_cheese",
+      "mac_n_cheese",
+      "macaroni and cheese",
+      "macaroni_and_cheese"
+    ],
+    "cuisine": "American",
+    "category": "Sides & Fast Food",
+    "nutrition": {
+      "calories_kcal": 220.0,
+      "protein_g": 8.0,
+      "fat_g": 11.0,
+      "carbs_g": 22.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173165"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Macaroni and Cheese | Aliases: mac and cheese, mac n cheese, mac_and_cheese, mac_n_cheese, macaroni and cheese, macaroni_and_cheese | Cuisine: American | Category: Sides & Fast Food"
+  },
+  {
+    "id": "macarons",
+    "display_name": "Macarons",
+    "aliases": [
+      "macarons"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Pastries & Sweets",
+    "nutrition": {
+      "calories_kcal": 425.0,
+      "protein_g": 6.5,
+      "fat_g": 18.0,
+      "carbs_g": 60.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173170"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Macarons | Aliases: macarons | Cuisine: Bakery & Desserts | Category: Pastries & Sweets"
+  },
+  {
+    "id": "miso_soup",
+    "display_name": "Miso Soup",
+    "aliases": [
+      "miso soup",
+      "miso_soup"
+    ],
+    "cuisine": "Japanese",
+    "category": "Noodles & Soups",
+    "nutrition": {
+      "calories_kcal": 35.0,
+      "protein_g": 2.5,
+      "fat_g": 1.0,
+      "carbs_g": 4.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173175"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Miso Soup | Aliases: miso soup, miso_soup | Cuisine: Japanese | Category: Noodles & Soups"
+  },
+  {
+    "id": "mussels",
+    "display_name": "Mussels",
+    "aliases": [
+      "mussels"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 86.0,
+      "protein_g": 11.9,
+      "fat_g": 2.2,
+      "carbs_g": 3.7,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173180"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Mussels | Aliases: mussels | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "nachos",
+    "display_name": "Nachos",
+    "aliases": [
+      "nachos"
+    ],
+    "cuisine": "Mexican & Latin American",
+    "category": "Main Dishes",
+    "nutrition": {
+      "calories_kcal": 305.0,
+      "protein_g": 7.5,
+      "fat_g": 17.0,
+      "carbs_g": 31.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173185"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Nachos | Aliases: nachos | Cuisine: Mexican & Latin American | Category: Main Dishes"
+  },
+  {
+    "id": "omelette",
+    "display_name": "Omelette",
+    "aliases": [
+      "omelette"
+    ],
+    "cuisine": "American",
+    "category": "Breakfast",
+    "nutrition": {
+      "calories_kcal": 154.0,
+      "protein_g": 11.0,
+      "fat_g": 11.5,
+      "carbs_g": 0.8,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173190"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Omelette | Aliases: omelette | Cuisine: American | Category: Breakfast"
+  },
+  {
+    "id": "onion_rings",
+    "display_name": "Onion Rings",
+    "aliases": [
+      "onion rings",
+      "onion_rings"
+    ],
+    "cuisine": "American",
+    "category": "Sides & Fast Food",
+    "nutrition": {
+      "calories_kcal": 330.0,
+      "protein_g": 4.0,
+      "fat_g": 19.0,
+      "carbs_g": 36.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173195"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Onion Rings | Aliases: onion rings, onion_rings | Cuisine: American | Category: Sides & Fast Food"
+  },
+  {
+    "id": "oysters",
+    "display_name": "Oysters",
+    "aliases": [
+      "oysters"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 68.0,
+      "protein_g": 7.0,
+      "fat_g": 2.5,
+      "carbs_g": 3.9,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173200"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Oysters | Aliases: oysters | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "pad_thai",
+    "display_name": "Pad Thai",
+    "aliases": [
+      "pad thai",
+      "pad_thai"
+    ],
+    "cuisine": "Chinese & East Asian",
+    "category": "Main Specialties",
+    "nutrition": {
+      "calories_kcal": 180.0,
+      "protein_g": 7.5,
+      "fat_g": 6.5,
+      "carbs_g": 23.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173205"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Pad Thai | Aliases: pad thai, pad_thai | Cuisine: Chinese & East Asian | Category: Main Specialties"
+  },
+  {
+    "id": "paella",
+    "display_name": "Paella",
+    "aliases": [
+      "paella"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 155.0,
+      "protein_g": 9.0,
+      "fat_g": 4.5,
+      "carbs_g": 19.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173210"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Paella | Aliases: paella | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "pancakes",
+    "display_name": "Pancakes",
+    "aliases": [
+      "pancakes"
+    ],
+    "cuisine": "American",
+    "category": "Breakfast",
+    "nutrition": {
+      "calories_kcal": 227.0,
+      "protein_g": 6.4,
+      "fat_g": 9.7,
+      "carbs_g": 28.3,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173215"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Pancakes | Aliases: pancakes | Cuisine: American | Category: Breakfast"
+  },
+  {
+    "id": "panna_cotta",
+    "display_name": "Panna Cotta",
+    "aliases": [
+      "panna cotta",
+      "panna_cotta"
+    ],
+    "cuisine": "Italian",
+    "category": "Desserts",
+    "nutrition": {
+      "calories_kcal": 245.0,
+      "protein_g": 3.5,
+      "fat_g": 17.0,
+      "carbs_g": 20.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173220"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Panna Cotta | Aliases: panna cotta, panna_cotta | Cuisine: Italian | Category: Desserts"
+  },
+  {
+    "id": "peking_duck",
+    "display_name": "Peking Duck",
+    "aliases": [
+      "peking duck",
+      "peking_duck"
+    ],
+    "cuisine": "Chinese & East Asian",
+    "category": "Main Specialties",
+    "nutrition": {
+      "calories_kcal": 337.0,
+      "protein_g": 19.0,
+      "fat_g": 28.4,
+      "carbs_g": 0.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173225"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Peking Duck | Aliases: peking duck, peking_duck | Cuisine: Chinese & East Asian | Category: Main Specialties"
+  },
+  {
+    "id": "pho",
+    "display_name": "Pho",
+    "aliases": [
+      "pho"
+    ],
+    "cuisine": "Chinese & East Asian",
+    "category": "Main Specialties",
+    "nutrition": {
+      "calories_kcal": 75.0,
+      "protein_g": 5.5,
+      "fat_g": 1.8,
+      "carbs_g": 9.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173230"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Pho | Aliases: pho | Cuisine: Chinese & East Asian | Category: Main Specialties"
+  },
+  {
+    "id": "pizza",
+    "display_name": "Pizza",
+    "aliases": [
+      "pizza"
+    ],
+    "cuisine": "Italian",
+    "category": "Pizza",
+    "nutrition": {
+      "calories_kcal": 266.0,
+      "protein_g": 11.4,
+      "fat_g": 9.8,
+      "carbs_g": 33.3,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173292"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Pizza | Aliases: pizza | Cuisine: Italian | Category: Pizza"
+  },
+  {
+    "id": "pork_chop",
+    "display_name": "Pork Chop",
+    "aliases": [
+      "pork chop",
+      "pork_chop"
+    ],
+    "cuisine": "American",
+    "category": "Barbecue & Meat",
+    "nutrition": {
+      "calories_kcal": 231.0,
+      "protein_g": 24.0,
+      "fat_g": 14.5,
+      "carbs_g": 0.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173235"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Pork Chop | Aliases: pork chop, pork_chop | Cuisine: American | Category: Barbecue & Meat"
+  },
+  {
+    "id": "poutine",
+    "display_name": "Poutine",
+    "aliases": [
+      "poutine"
+    ],
+    "cuisine": "American",
+    "category": "Sides & Fast Food",
+    "nutrition": {
+      "calories_kcal": 250.0,
+      "protein_g": 6.0,
+      "fat_g": 14.5,
+      "carbs_g": 24.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173240"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Poutine | Aliases: poutine | Cuisine: American | Category: Sides & Fast Food"
+  },
+  {
+    "id": "prime_rib",
+    "display_name": "Prime Rib",
+    "aliases": [
+      "prime rib",
+      "prime_rib"
+    ],
+    "cuisine": "American",
+    "category": "Barbecue & Meat",
+    "nutrition": {
+      "calories_kcal": 320.0,
+      "protein_g": 22.0,
+      "fat_g": 25.5,
+      "carbs_g": 0.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173245"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Prime Rib | Aliases: prime rib, prime_rib | Cuisine: American | Category: Barbecue & Meat"
+  },
+  {
+    "id": "pulled_pork_sandwich",
+    "display_name": "Pulled Pork Sandwich",
+    "aliases": [
+      "pulled pork sandwich",
+      "pulled_pork_sandwich"
+    ],
+    "cuisine": "American",
+    "category": "Burgers & Sandwiches",
+    "nutrition": {
+      "calories_kcal": 240.0,
+      "protein_g": 15.0,
+      "fat_g": 9.0,
+      "carbs_g": 24.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173250"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Pulled Pork Sandwich | Aliases: pulled pork sandwich, pulled_pork_sandwich | Cuisine: American | Category: Burgers & Sandwiches"
+  },
+  {
+    "id": "ramen",
+    "display_name": "Ramen",
+    "aliases": [
+      "ramen"
+    ],
+    "cuisine": "Japanese",
+    "category": "Noodles & Soups",
+    "nutrition": {
+      "calories_kcal": 135.0,
+      "protein_g": 5.0,
+      "fat_g": 5.5,
+      "carbs_g": 16.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173255"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Ramen | Aliases: ramen | Cuisine: Japanese | Category: Noodles & Soups"
+  },
+  {
+    "id": "ravioli",
+    "display_name": "Ravioli",
+    "aliases": [
+      "ravioli"
+    ],
+    "cuisine": "Italian",
+    "category": "Pasta",
+    "nutrition": {
+      "calories_kcal": 175.0,
+      "protein_g": 7.5,
+      "fat_g": 4.5,
+      "carbs_g": 26.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173260"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Ravioli | Aliases: ravioli | Cuisine: Italian | Category: Pasta"
+  },
+  {
+    "id": "red_velvet_cake",
+    "display_name": "Red Velvet Cake",
+    "aliases": [
+      "red velvet cake",
+      "red_velvet_cake"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Cakes",
+    "nutrition": {
+      "calories_kcal": 380.0,
+      "protein_g": 4.0,
+      "fat_g": 17.5,
+      "carbs_g": 52.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173265"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Red Velvet Cake | Aliases: red velvet cake, red_velvet_cake | Cuisine: Bakery & Desserts | Category: Cakes"
+  },
+  {
+    "id": "risotto",
+    "display_name": "Risotto",
+    "aliases": [
+      "risotto"
+    ],
+    "cuisine": "Italian",
+    "category": "Risotto & Appetizers",
+    "nutrition": {
+      "calories_kcal": 140.0,
+      "protein_g": 4.0,
+      "fat_g": 4.5,
+      "carbs_g": 21.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173270"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Risotto | Aliases: risotto | Cuisine: Italian | Category: Risotto & Appetizers"
+  },
+  {
+    "id": "samosa",
+    "display_name": "Samosa",
+    "aliases": [
+      "samosa"
+    ],
+    "cuisine": "Indian",
+    "category": "Street Food & Snacks",
+    "nutrition": {
+      "calories_kcal": 262.0,
+      "protein_g": 5.0,
+      "fat_g": 14.5,
+      "carbs_g": 28.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 / USDA 173275"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Samosa | Aliases: samosa | Cuisine: Indian | Category: Street Food & Snacks"
+  },
+  {
+    "id": "sashimi",
+    "display_name": "Sashimi",
+    "aliases": [
+      "sashimi"
+    ],
+    "cuisine": "Japanese",
+    "category": "Sushi & Raw Fish",
+    "nutrition": {
+      "calories_kcal": 125.0,
+      "protein_g": 23.5,
+      "fat_g": 3.0,
+      "carbs_g": 0.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173280"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Sashimi | Aliases: sashimi | Cuisine: Japanese | Category: Sushi & Raw Fish"
+  },
+  {
+    "id": "scallops",
+    "display_name": "Scallops",
+    "aliases": [
+      "scallops"
+    ],
+    "cuisine": "French & European",
+    "category": "Seafood & Specialties",
+    "nutrition": {
+      "calories_kcal": 111.0,
+      "protein_g": 20.5,
+      "fat_g": 0.8,
+      "carbs_g": 5.4,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173285"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Scallops | Aliases: scallops | Cuisine: French & European | Category: Seafood & Specialties"
+  },
+  {
+    "id": "seaweed_salad",
+    "display_name": "Seaweed Salad",
+    "aliases": [
+      "seaweed salad",
+      "seaweed_salad"
+    ],
+    "cuisine": "Japanese",
+    "category": "Appetizers & Sides",
+    "nutrition": {
+      "calories_kcal": 70.0,
+      "protein_g": 1.5,
+      "fat_g": 3.5,
+      "carbs_g": 8.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173290"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Seaweed Salad | Aliases: seaweed salad, seaweed_salad | Cuisine: Japanese | Category: Appetizers & Sides"
+  },
+  {
+    "id": "shrimp_and_grits",
+    "display_name": "Shrimp and Grits",
+    "aliases": [
+      "shrimp and grits",
+      "shrimp n grits",
+      "shrimp_and_grits",
+      "shrimp_n_grits"
+    ],
+    "cuisine": "American",
+    "category": "Sides & Fast Food",
+    "nutrition": {
+      "calories_kcal": 185.0,
+      "protein_g": 9.5,
+      "fat_g": 8.0,
+      "carbs_g": 18.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173295"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Shrimp and Grits | Aliases: shrimp and grits, shrimp n grits, shrimp_and_grits, shrimp_n_grits | Cuisine: American | Category: Sides & Fast Food"
+  },
+  {
+    "id": "spaghetti_bolognese",
+    "display_name": "Spaghetti Bolognese",
+    "aliases": [
+      "bolognese",
+      "pasta bolognese",
+      "pasta_bolognese",
+      "spaghetti bolognese",
+      "spaghetti_bolognese"
+    ],
+    "cuisine": "Italian",
+    "category": "Pasta",
+    "nutrition": {
+      "calories_kcal": 140.0,
+      "protein_g": 7.0,
+      "fat_g": 4.2,
+      "carbs_g": 18.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173300"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Spaghetti Bolognese | Aliases: bolognese, pasta bolognese, pasta_bolognese, spaghetti bolognese, spaghetti_bolognese | Cuisine: Italian | Category: Pasta"
+  },
+  {
+    "id": "spaghetti_carbonara",
+    "display_name": "Spaghetti Carbonara",
+    "aliases": [
+      "carbonara",
+      "pasta carbonara",
+      "pasta_carbonara",
+      "spaghetti carbonara",
+      "spaghetti_carbonara"
+    ],
+    "cuisine": "Italian",
+    "category": "Pasta",
+    "nutrition": {
+      "calories_kcal": 215.0,
+      "protein_g": 9.5,
+      "fat_g": 10.5,
+      "carbs_g": 20.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173302"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Spaghetti Carbonara | Aliases: carbonara, pasta carbonara, pasta_carbonara, spaghetti carbonara, spaghetti_carbonara | Cuisine: Italian | Category: Pasta"
+  },
+  {
+    "id": "spring_rolls",
+    "display_name": "Spring Rolls",
+    "aliases": [
+      "spring rolls",
+      "spring_rolls"
+    ],
+    "cuisine": "Chinese & East Asian",
+    "category": "Main Specialties",
+    "nutrition": {
+      "calories_kcal": 190.0,
+      "protein_g": 4.5,
+      "fat_g": 7.5,
+      "carbs_g": 26.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173308"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Spring Rolls | Aliases: spring rolls, spring_rolls | Cuisine: Chinese & East Asian | Category: Main Specialties"
+  },
+  {
+    "id": "steak",
+    "display_name": "Steak",
+    "aliases": [
+      "steak"
+    ],
+    "cuisine": "American",
+    "category": "Barbecue & Meat",
+    "nutrition": {
+      "calories_kcal": 271.0,
+      "protein_g": 26.0,
+      "fat_g": 18.0,
+      "carbs_g": 0.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173310"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Steak | Aliases: steak | Cuisine: American | Category: Barbecue & Meat"
+  },
+  {
+    "id": "strawberry_shortcake",
+    "display_name": "Strawberry Shortcake",
+    "aliases": [
+      "strawberry shortcake",
+      "strawberry_shortcake"
+    ],
+    "cuisine": "Bakery & Desserts",
+    "category": "Cakes",
+    "nutrition": {
+      "calories_kcal": 280.0,
+      "protein_g": 3.5,
+      "fat_g": 13.0,
+      "carbs_g": 38.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173315"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Strawberry Shortcake | Aliases: strawberry shortcake, strawberry_shortcake | Cuisine: Bakery & Desserts | Category: Cakes"
+  },
+  {
+    "id": "sushi",
+    "display_name": "Sushi",
+    "aliases": [
+      "sushi"
+    ],
+    "cuisine": "Japanese",
+    "category": "Sushi & Raw Fish",
+    "nutrition": {
+      "calories_kcal": 145.0,
+      "protein_g": 5.5,
+      "fat_g": 1.5,
+      "carbs_g": 27.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173320"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Sushi | Aliases: sushi | Cuisine: Japanese | Category: Sushi & Raw Fish"
+  },
+  {
+    "id": "tacos",
+    "display_name": "Tacos",
+    "aliases": [
+      "tacos"
+    ],
+    "cuisine": "Mexican & Latin American",
+    "category": "Main Dishes",
+    "nutrition": {
+      "calories_kcal": 210.0,
+      "protein_g": 10.5,
+      "fat_g": 10.5,
+      "carbs_g": 18.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173325"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Tacos | Aliases: tacos | Cuisine: Mexican & Latin American | Category: Main Dishes"
+  },
+  {
+    "id": "takoyaki",
+    "display_name": "Takoyaki",
+    "aliases": [
+      "takoyaki"
+    ],
+    "cuisine": "Japanese",
+    "category": "Appetizers & Sides",
+    "nutrition": {
+      "calories_kcal": 175.0,
+      "protein_g": 6.5,
+      "fat_g": 6.0,
+      "carbs_g": 23.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173330"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Takoyaki | Aliases: takoyaki | Cuisine: Japanese | Category: Appetizers & Sides"
+  },
+  {
+    "id": "tiramisu",
+    "display_name": "Tiramisu",
+    "aliases": [
+      "tiramisu"
+    ],
+    "cuisine": "Italian",
+    "category": "Desserts",
+    "nutrition": {
+      "calories_kcal": 285.0,
+      "protein_g": 4.5,
+      "fat_g": 14.5,
+      "carbs_g": 34.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173335"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Tiramisu | Aliases: tiramisu | Cuisine: Italian | Category: Desserts"
+  },
+  {
+    "id": "tuna_tartare",
+    "display_name": "Tuna Tartare",
+    "aliases": [
+      "tuna tartare",
+      "tuna_tartare"
+    ],
+    "cuisine": "Japanese",
+    "category": "Sushi & Raw Fish",
+    "nutrition": {
+      "calories_kcal": 140.0,
+      "protein_g": 24.0,
+      "fat_g": 4.0,
+      "carbs_g": 1.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173340"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Tuna Tartare | Aliases: tuna tartare, tuna_tartare | Cuisine: Japanese | Category: Sushi & Raw Fish"
+  },
+  {
+    "id": "waffles",
+    "display_name": "Waffles",
+    "aliases": [
+      "waffles"
+    ],
+    "cuisine": "American",
+    "category": "Breakfast",
+    "nutrition": {
+      "calories_kcal": 291.0,
+      "protein_g": 7.9,
+      "fat_g": 14.1,
+      "carbs_g": 32.9,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173345"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Waffles | Aliases: waffles | Cuisine: American | Category: Breakfast"
+  },
+  {
+    "id": "burger",
+    "display_name": "Burger",
+    "aliases": [
+      "burger"
+    ],
+    "cuisine": "American",
+    "category": "Burgers & Sandwiches",
+    "nutrition": {
+      "calories_kcal": 254.0,
+      "protein_g": 17.2,
+      "fat_g": 13.6,
+      "carbs_g": 15.6,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "USDA FDC 173305"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Burger | Aliases: burger | Cuisine: American | Category: Burgers & Sandwiches"
+  },
+  {
+    "id": "butter_naan",
+    "display_name": "Butter Naan",
+    "aliases": [
+      "butter naan",
+      "butter_naan",
+      "naan",
+      "naan bread",
+      "naan_bread",
+      "tandoori naan",
+      "tandoori_naan"
+    ],
+    "cuisine": "Indian",
+    "category": "Breads",
+    "nutrition": {
+      "calories_kcal": 310.0,
+      "protein_g": 8.5,
+      "fat_g": 9.8,
+      "carbs_g": 47.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D052"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Butter Naan | Aliases: butter naan, butter_naan, naan, naan bread, naan_bread, tandoori naan, tandoori_naan | Cuisine: Indian | Category: Breads"
+  },
+  {
+    "id": "chai",
+    "display_name": "Chai",
+    "aliases": [
+      "chai",
+      "chai tea",
+      "chai_tea",
+      "indian tea",
+      "indian_tea",
+      "masala chai",
+      "masala_chai"
+    ],
+    "cuisine": "Indian",
+    "category": "Desserts & Beverages",
+    "nutrition": {
+      "calories_kcal": 65.0,
+      "protein_g": 2.2,
+      "fat_g": 2.4,
+      "carbs_g": 8.8,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 T012"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chai | Aliases: chai, chai tea, chai_tea, indian tea, indian_tea, masala chai, masala_chai | Cuisine: Indian | Category: Desserts & Beverages"
+  },
+  {
+    "id": "chapati",
+    "display_name": "Chapati",
+    "aliases": [
+      "chapathi",
+      "chapati",
+      "chappati",
+      "phulka",
+      "roti"
+    ],
+    "cuisine": "Indian",
+    "category": "Breads",
+    "nutrition": {
+      "calories_kcal": 240.0,
+      "protein_g": 7.5,
+      "fat_g": 3.5,
+      "carbs_g": 46.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D004"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chapati | Aliases: chapathi, chapati, chappati, phulka, roti | Cuisine: Indian | Category: Breads"
+  },
+  {
+    "id": "chole_bhature",
+    "display_name": "Chole Bhature",
+    "aliases": [
+      "chana bhatura",
+      "chana_bhatura",
+      "chhole bhature",
+      "chhole_bhature",
+      "chole bhatura",
+      "chole bhature",
+      "chole_bhatura",
+      "chole_bhature"
+    ],
+    "cuisine": "Indian",
+    "category": "Curries & Gravies",
+    "nutrition": {
+      "calories_kcal": 275.0,
+      "protein_g": 8.2,
+      "fat_g": 13.5,
+      "carbs_g": 30.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D088"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chole Bhature | Aliases: chana bhatura, chana_bhatura, chhole bhature, chhole_bhature, chole bhatura, chole bhature, chole_bhatura, chole_bhature | Cuisine: Indian | Category: Curries & Gravies"
+  },
+  {
+    "id": "dal_makhani",
+    "display_name": "Dal Makhani",
+    "aliases": [
+      "daal makhani",
+      "daal_makhani",
+      "dahl makhani",
+      "dahl_makhani",
+      "dal makhani",
+      "dal_makhani"
+    ],
+    "cuisine": "Indian",
+    "category": "Curries & Gravies",
+    "nutrition": {
+      "calories_kcal": 145.0,
+      "protein_g": 6.2,
+      "fat_g": 7.8,
+      "carbs_g": 13.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D021"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Dal Makhani | Aliases: daal makhani, daal_makhani, dahl makhani, dahl_makhani, dal makhani, dal_makhani | Cuisine: Indian | Category: Curries & Gravies"
+  },
+  {
+    "id": "dhokla",
+    "display_name": "Dhokla",
+    "aliases": [
+      "dhokla"
+    ],
+    "cuisine": "Indian",
+    "category": "Street Food & Snacks",
+    "nutrition": {
+      "calories_kcal": 160.0,
+      "protein_g": 7.0,
+      "fat_g": 3.8,
+      "carbs_g": 24.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D045"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Dhokla | Aliases: dhokla | Cuisine: Indian | Category: Street Food & Snacks"
+  },
+  {
+    "id": "idli",
+    "display_name": "Idli",
+    "aliases": [
+      "idli"
+    ],
+    "cuisine": "Indian",
+    "category": "South Indian",
+    "nutrition": {
+      "calories_kcal": 140.0,
+      "protein_g": 4.8,
+      "fat_g": 0.4,
+      "carbs_g": 29.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D001"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Idli | Aliases: idli | Cuisine: Indian | Category: South Indian"
+  },
+  {
+    "id": "jalebi",
+    "display_name": "Jalebi",
+    "aliases": [
+      "jalebi"
+    ],
+    "cuisine": "Indian",
+    "category": "Desserts & Beverages",
+    "nutrition": {
+      "calories_kcal": 380.0,
+      "protein_g": 2.5,
+      "fat_g": 11.5,
+      "carbs_g": 68.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 S015"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Jalebi | Aliases: jalebi | Cuisine: Indian | Category: Desserts & Beverages"
+  },
+  {
+    "id": "kaathi_rolls",
+    "display_name": "Kaathi Rolls",
+    "aliases": [
+      "frankie",
+      "kaathi roll",
+      "kaathi rolls",
+      "kaathi_roll",
+      "kaathi_rolls",
+      "kathi roll",
+      "kathi rolls",
+      "kathi_roll",
+      "kathi_rolls"
+    ],
+    "cuisine": "Indian",
+    "category": "Street Food & Snacks",
+    "nutrition": {
+      "calories_kcal": 230.0,
+      "protein_g": 9.5,
+      "fat_g": 9.0,
+      "carbs_g": 28.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D112"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Kaathi Rolls | Aliases: frankie, kaathi roll, kaathi rolls, kaathi_roll, kaathi_rolls, kathi roll, kathi rolls, kathi_roll, kathi_rolls | Cuisine: Indian | Category: Street Food & Snacks"
+  },
+  {
+    "id": "kadai_paneer",
+    "display_name": "Kadai Paneer",
+    "aliases": [
+      "kadai paneer",
+      "kadai_paneer",
+      "kadhai paneer",
+      "kadhai_paneer",
+      "karahi paneer",
+      "karahi_paneer"
+    ],
+    "cuisine": "Indian",
+    "category": "Curries & Gravies",
+    "nutrition": {
+      "calories_kcal": 210.0,
+      "protein_g": 10.5,
+      "fat_g": 15.5,
+      "carbs_g": 7.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D034"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Kadai Paneer | Aliases: kadai paneer, kadai_paneer, kadhai paneer, kadhai_paneer, karahi paneer, karahi_paneer | Cuisine: Indian | Category: Curries & Gravies"
+  },
+  {
+    "id": "kulfi",
+    "display_name": "Kulfi",
+    "aliases": [
+      "kulfi"
+    ],
+    "cuisine": "Indian",
+    "category": "Desserts & Beverages",
+    "nutrition": {
+      "calories_kcal": 215.0,
+      "protein_g": 5.5,
+      "fat_g": 12.0,
+      "carbs_g": 21.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 S009"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Kulfi | Aliases: kulfi | Cuisine: Indian | Category: Desserts & Beverages"
+  },
+  {
+    "id": "masala_dosa",
+    "display_name": "Masala Dosa",
+    "aliases": [
+      "crispy dosa",
+      "crispy_dosa",
+      "dosa",
+      "masala dosa",
+      "masala_dosa"
+    ],
+    "cuisine": "Indian",
+    "category": "South Indian",
+    "nutrition": {
+      "calories_kcal": 205.0,
+      "protein_g": 4.5,
+      "fat_g": 7.2,
+      "carbs_g": 30.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D003"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Masala Dosa | Aliases: crispy dosa, crispy_dosa, dosa, masala dosa, masala_dosa | Cuisine: Indian | Category: South Indian"
+  },
+  {
+    "id": "momos",
+    "display_name": "Momos",
+    "aliases": [
+      "momo",
+      "momos",
+      "steamed momos",
+      "steamed_momos",
+      "tibetan dumplings",
+      "tibetan_dumplings"
+    ],
+    "cuisine": "Indian",
+    "category": "Indo-Tibetan",
+    "nutrition": {
+      "calories_kcal": 165.0,
+      "protein_g": 7.5,
+      "fat_g": 4.2,
+      "carbs_g": 24.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D095"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Momos | Aliases: momo, momos, steamed momos, steamed_momos, tibetan dumplings, tibetan_dumplings | Cuisine: Indian | Category: Indo-Tibetan"
+  },
+  {
+    "id": "paani_puri",
+    "display_name": "Paani Puri",
+    "aliases": [
+      "gol gappa",
+      "gol_gappa",
+      "golgappa",
+      "paani puri",
+      "paani_puri",
+      "pani puri",
+      "pani_puri",
+      "panipuri",
+      "puchka"
+    ],
+    "cuisine": "Indian",
+    "category": "Street Food & Snacks",
+    "nutrition": {
+      "calories_kcal": 180.0,
+      "protein_g": 3.5,
+      "fat_g": 5.5,
+      "carbs_g": 29.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 S022"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Paani Puri | Aliases: gol gappa, gol_gappa, golgappa, paani puri, paani_puri, pani puri, pani_puri, panipuri, puchka | Cuisine: Indian | Category: Street Food & Snacks"
+  },
+  {
+    "id": "pakode",
+    "display_name": "Pakode",
+    "aliases": [
+      "bhajiya",
+      "bhajji",
+      "pakoda",
+      "pakode",
+      "pakora",
+      "pakoras"
+    ],
+    "cuisine": "Indian",
+    "category": "Street Food & Snacks",
+    "nutrition": {
+      "calories_kcal": 290.0,
+      "protein_g": 6.5,
+      "fat_g": 17.5,
+      "carbs_g": 27.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 S004"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Pakode | Aliases: bhajiya, bhajji, pakoda, pakode, pakora, pakoras | Cuisine: Indian | Category: Street Food & Snacks"
+  },
+  {
+    "id": "pav_bhaji",
+    "display_name": "Pav Bhaji",
+    "aliases": [
+      "paav bhaji",
+      "paav_bhaji",
+      "pao bhaji",
+      "pao_bhaji",
+      "pav bhaji",
+      "pav_bhaji"
+    ],
+    "cuisine": "Indian",
+    "category": "Street Food & Snacks",
+    "nutrition": {
+      "calories_kcal": 155.0,
+      "protein_g": 4.0,
+      "fat_g": 6.5,
+      "carbs_g": 20.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D067"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Pav Bhaji | Aliases: paav bhaji, paav_bhaji, pao bhaji, pao_bhaji, pav bhaji, pav_bhaji | Cuisine: Indian | Category: Street Food & Snacks"
+  },
+  {
+    "id": "biryani",
+    "display_name": "Biryani",
+    "aliases": [
+      "biryani"
+    ],
+    "cuisine": "Indian",
+    "category": "Rice Dishes",
+    "nutrition": {
+      "calories_kcal": 215.0,
+      "protein_g": 9.8,
+      "fat_g": 8.5,
+      "carbs_g": 25.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D018"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Biryani | Aliases: biryani | Cuisine: Indian | Category: Rice Dishes"
+  },
+  {
+    "id": "chicken_biryani",
+    "display_name": "Chicken Biryani",
+    "aliases": [
+      "chicken biryani",
+      "chicken_biryani",
+      "murgh biryani",
+      "murgh_biryani"
+    ],
+    "cuisine": "Indian",
+    "category": "Rice Dishes",
+    "nutrition": {
+      "calories_kcal": 225.0,
+      "protein_g": 12.5,
+      "fat_g": 8.5,
+      "carbs_g": 24.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D018"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Chicken Biryani | Aliases: chicken biryani, chicken_biryani, murgh biryani, murgh_biryani | Cuisine: Indian | Category: Rice Dishes"
+  },
+  {
+    "id": "mutton_biryani",
+    "display_name": "Mutton Biryani",
+    "aliases": [
+      "goat biryani",
+      "goat_biryani",
+      "lamb biryani",
+      "lamb_biryani",
+      "mutton biryani",
+      "mutton_biryani"
+    ],
+    "cuisine": "Indian",
+    "category": "Rice Dishes",
+    "nutrition": {
+      "calories_kcal": 245.0,
+      "protein_g": 13.5,
+      "fat_g": 11.0,
+      "carbs_g": 23.0,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D019"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Mutton Biryani | Aliases: goat biryani, goat_biryani, lamb biryani, lamb_biryani, mutton biryani, mutton_biryani | Cuisine: Indian | Category: Rice Dishes"
+  },
+  {
+    "id": "veg_biryani",
+    "display_name": "Veg Biryani",
+    "aliases": [
+      "veg biryani",
+      "veg pulao biryani",
+      "veg_biryani",
+      "veg_pulao_biryani",
+      "vegetable biryani",
+      "vegetable_biryani"
+    ],
+    "cuisine": "Indian",
+    "category": "Rice Dishes",
+    "nutrition": {
+      "calories_kcal": 185.0,
+      "protein_g": 5.5,
+      "fat_g": 6.0,
+      "carbs_g": 27.5,
+      "fiber_g": null,
+      "sodium_mg": null,
+      "serving_unit": "100g",
+      "source": "IFCT 2017 D020"
+    },
+    "typical_ingredients": [],
+    "source_summary": null,
+    "search_text": "Veg Biryani | Aliases: veg biryani, veg pulao biryani, veg_biryani, veg_pulao_biryani, vegetable biryani, vegetable_biryani | Cuisine: Indian | Category: Rice Dishes"
+  }
+]

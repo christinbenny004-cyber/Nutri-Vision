@@ -69,7 +69,7 @@ def main():
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
         remove_unused_columns=False,
-        evaluation_strategy="epoch",
+        eval_strategy="epoch",
         save_strategy="epoch",
         learning_rate=5e-4, # Higher LR for training the new head
         per_device_train_batch_size=32,

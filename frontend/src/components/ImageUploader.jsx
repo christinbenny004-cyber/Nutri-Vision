@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { UploadCloud, Image as ImageIcon, Sparkles, RefreshCw } from 'lucide-react';
+import { UploadCloud, Image as ImageIcon, Sparkles, RefreshCw, ArrowRight } from 'lucide-react';
 
 export default function ImageUploader({ onImageSelected, onAnalyze, isAnalyzing, previewUrl }) {
   const [isDragOver, setIsDragOver] = useState(false);
@@ -44,87 +44,107 @@ export default function ImageUploader({ onImageSelected, onAnalyze, isAnalyzing,
   };
 
   return (
-    <div className="collage-uploader-wrap">
-      {/* Background Lavender Accent Rectangle Shape */}
-      <div className="collage-lavender-shape" aria-hidden="true" />
-
-      {/* Forefront Upload Card (Layered & Offset) */}
+    <div className="symmetrical-uploader-container">
       <div 
-        className={`uploader-card-layer ${isDragOver ? 'drag-over' : ''}`}
+        className={`uploader-box ${isDragOver ? 'drag-over' : ''} ${previewUrl ? 'has-preview' : ''}`}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        onClick={() => fileInputRef.current?.click()}
+        onClick={() => !previewUrl && fileInputRef.current?.click()}
       >
         <input 
           type="file" 
-          ref={fileInputRef}
-          onChange={handleFileInputChange}
-          accept="image/jpeg,image/png,image/webp"
-          style={{ display: 'none' }}
+          ref={fileInputRef} 
+          onChange={handleFileInputChange} 
+          accept="image/jpeg,image/png,image/webp" 
+          style={{ display: 'none' }} 
         />
 
         {previewUrl ? (
-          <div className="preview-content" onClick={(e) => e.stopPropagation()}>
-            <div style={{ maxWidth: '440px', margin: '0 auto 1.5rem', borderRadius: '18px', overflow: 'hidden', boxShadow: '0 16px 36px rgba(61, 74, 42, 0.14)' }}>
-              <img 
-                src={previewUrl} 
-                alt="Selected meal photo" 
-                style={{ width: '100%', height: 'auto', display: 'block' }} 
-              />
+          /* Symmetrical Image Selected Preview */
+          <div className="preview-container">
+            <div className="preview-image-wrapper">
+              <img src={previewUrl} alt="Selected meal preview" className="preview-image" />
             </div>
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div className="preview-actions">
               <button 
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={() => fileInputRef.current?.click()}
+                type="button" 
+                className="btn btn-outline btn-sm"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  fileInputRef.current?.click();
+                }}
               >
                 <RefreshCw size={14} /> Change Photo
               </button>
               <button 
-                type="button"
-                className="btn btn-primary"
-                onClick={onAnalyze}
+                type="button" 
+                className="btn btn-primary btn-lg analyze-btn-glow"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onAnalyze();
+                }}
                 disabled={isAnalyzing}
               >
-                <Sparkles size={16} /> {isAnalyzing ? 'Analyzing Meal...' : 'Run Vision Pipeline'}
+                <Sparkles size={18} /> Analyze Meal Now <ArrowRight size={16} />
               </button>
             </div>
           </div>
         ) : (
-          <>
-            <div className="upload-icon-circle">
+          /* Symmetrical Empty State Dropzone */
+          <div className="dropzone-empty">
+            <div className="dropzone-icon-circle">
               <UploadCloud size={32} />
             </div>
-            <h3 className="upload-title">Drop your meal photo here</h3>
-            <p className="upload-subtitle">Supports JPEG, PNG, or WebP format</p>
-            <div className="upload-actions">
+            <h3 className="dropzone-title">Upload Your Meal Photo</h3>
+            <p className="dropzone-subtitle">
+              Drag & drop your meal photo here, or click to browse
+            </p>
+            <div className="dropzone-buttons">
               <button 
-                type="button"
+                type="button" 
                 className="btn btn-primary"
                 onClick={(e) => {
                   e.stopPropagation();
                   fileInputRef.current?.click();
                 }}
               >
-                <ImageIcon size={16} /> Choose Photo
+                <ImageIcon size={16} /> Choose Image
               </button>
               <button 
-                type="button"
-                className="btn btn-secondary"
+                type="button" 
+                className="btn btn-secondary sample-btn"
                 onClick={loadSampleMeal}
+                title="Load a pre-configured sample meal (Burger & Fries)"
               >
-                <Sparkles size={16} /> Try Sample Meal (Burger & Fries)
+                <Sparkles size={16} /> Try Sample Meal
               </button>
             </div>
-          </>
+            <div className="dropzone-specs">
+              <span>Supports JPG, PNG, WebP</span>
+              <span>•</span>
+              <span>Up to 15MB</span>
+            </div>
+          </div>
         )}
+      </div>
 
-        {/* Decorative Solid Lime Circle with Dark Star (Lower-Right) */}
-        <div className="decorative-star-circle" aria-hidden="true" title="Personalized Nutrition Star">
-          <svg className="star-icon-svg" viewBox="0 0 24 24">
-            <path d="M12 1.5L14.7 8.3L22 9.2L16.5 14.1L18.1 21.2L12 17.5L5.9 21.2L7.5 14.1L2 9.2L9.3 8.3L12 1.5Z" />
-          </svg>
+      {/* Symmetrical 3-Card Value Proposition Feature Grid */}
+      <div className="feature-grid-symmetrical">
+        <div className="feature-mini-card">
+          <span className="feature-emoji">🎯</span>
+          <h4>Dual-Engine Vision</h4>
+          <p>YOLOv8n localization + ViT fine-grained classification</p>
+        </div>
+        <div className="feature-mini-card">
+          <span className="feature-emoji">🥗</span>
+          <h4>118-Cuisine Coverage</h4>
+          <p>Full Food-101 taxonomy + regional Indian specialties</p>
+        </div>
+        <div className="feature-mini-card">
+          <span className="feature-emoji">🔬</span>
+          <h4>Scientific Macros</h4>
+          <p>Zero hallucinations — backed by USDA & IFCT 2017</p>
         </div>
       </div>
     </div>

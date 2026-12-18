@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { MousePointer } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Eye } from 'lucide-react';
+import { filterKnownDetections } from '../state/mealSession';
 
 const PALETTE = [
   { border: '#3D4A2A', fill: 'rgba(61, 74, 42, 0.22)', tagBg: '#3D4A2A', tagText: '#FFFFFF' },
@@ -11,13 +12,18 @@ const PALETTE = [
 
 export default function CanvasViewer({ imageUrl, detections = [], activeFoodId, onSelectDetection }) {
   const canvasRef = useRef(null);
-  const containerRef = useRef(null);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageObj, setImageObj] = useState(null);
   const [hoveredFoodId, setHoveredFoodId] = useState(null);
 
+  const visibleDetections = useMemo(
+    () => filterKnownDetections(detections),
+    [detections]
+  );
+
   useEffect(() => {
     if (!imageUrl) return;
+    setImageLoaded(false);
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.src = imageUrl;
@@ -32,141 +38,126 @@ export default function CanvasViewer({ imageUrl, detections = [], activeFoodId, 
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    const { naturalWidth: nw, naturalHeight: nh } = imageObj;
+    const { naturalWidth, naturalHeight } = imageObj;
 
-    canvas.width = nw;
-    canvas.height = nh;
+    canvas.width = naturalWidth;
+    canvas.height = naturalHeight;
 
-    ctx.clearRect(0, 0, nw, nh);
-    ctx.drawImage(imageObj, 0, 0, nw, nh);
+    ctx.clearRect(0, 0, naturalWidth, naturalHeight);
+    ctx.drawImage(imageObj, 0, 0, naturalWidth, naturalHeight);
 
-    detections.forEach((det, index) => {
+    visibleDetections.forEach((det, index) => {
       const { x, y, w, h } = det.bounding_box;
       const colorScheme = PALETTE[index % PALETTE.length];
-      const isSelected = det.food_id === activeFoodId;
-      const isHovered = det.food_id === hoveredFoodId;
-      const isHighlighted = isSelected || isHovered;
+      const isHighlighted = det.food_id === activeFoodId || det.food_id === hoveredFoodId;
 
       ctx.save();
 
-      // Semi-transparent box fill
-      ctx.fillStyle = isHighlighted ? colorScheme.fill.replace('0.22', '0.4').replace('0.25', '0.45') : colorScheme.fill;
+      ctx.fillStyle = isHighlighted
+        ? colorScheme.fill.replace('0.22', '0.4').replace('0.25', '0.45')
+        : colorScheme.fill;
       ctx.fillRect(x, y, w, h);
 
-      // Box outline
-      ctx.lineWidth = isHighlighted ? Math.max(5, Math.round(nw * 0.006)) : Math.max(3, Math.round(nw * 0.0035));
+      ctx.lineWidth = isHighlighted
+        ? Math.max(5, Math.round(naturalWidth * 0.006))
+        : Math.max(3, Math.round(naturalWidth * 0.0035));
       ctx.strokeStyle = colorScheme.border;
       if (isHighlighted) {
         ctx.shadowColor = colorScheme.border;
-        ctx.shadowBlur = 16;
+        ctx.shadowBlur = 12;
       }
       ctx.strokeRect(x, y, w, h);
 
-      // Label Tag Chip
-      const confPercent = Math.round(det.confidence * 100);
-      const displayLabel = det.user_corrected_label || det.label;
-      const tagText = `${displayLabel} • ${confPercent}%`;
+      const labelText = `${det.user_corrected_label || det.label} (${Math.round(det.confidence * 100)}%)`;
+      const fontSize = Math.max(14, Math.round(naturalWidth * 0.024));
+      ctx.font = `600 ${fontSize}px Poppins, sans-serif`;
 
-      const fontSize = Math.max(16, Math.min(32, Math.round(nw * 0.024)));
-      ctx.font = `600 ${fontSize}px 'Poppins', sans-serif`;
-      const textMetrics = ctx.measureText(tagText);
-      const paddingX = fontSize * 0.6;
-      const paddingY = fontSize * 0.35;
-      const tagWidth = textMetrics.width + paddingX * 2;
-      const tagHeight = fontSize + paddingY * 2;
+      const textMetrics = ctx.measureText(labelText);
+      const tagPaddingX = 10;
+      const tagHeight = fontSize + 10;
+      const tagWidth = textMetrics.width + tagPaddingX * 2;
 
-      let tagX = x;
-      let tagY = y - tagHeight - 6;
+      const tagX = x;
+      let tagY = y - tagHeight - 4;
       if (tagY < 0) {
-        tagY = y + 6;
-      }
-      if (tagX + tagWidth > nw) {
-        tagX = nw - tagWidth - 6;
+        tagY = y + 4;
       }
 
-      // Tag pill background
-      ctx.fillStyle = isHighlighted ? '#3D4A2A' : colorScheme.tagBg;
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = colorScheme.tagBg;
       ctx.beginPath();
-      const r = 999;
-      ctx.roundRect(tagX, tagY, tagWidth, tagHeight, r);
+      ctx.roundRect(tagX, tagY, tagWidth, tagHeight, 6);
       ctx.fill();
 
-      // Tag text
-      ctx.fillStyle = isHighlighted ? '#D4EE8F' : colorScheme.tagText;
+      ctx.fillStyle = colorScheme.tagText;
       ctx.textBaseline = 'middle';
-      ctx.fillText(tagText, tagX + paddingX, tagY + tagHeight / 2);
+      ctx.fillText(labelText, tagX + tagPaddingX, tagY + tagHeight / 2);
 
       ctx.restore();
     });
-  }, [imageLoaded, imageObj, detections, activeFoodId, hoveredFoodId]);
+  }, [imageLoaded, imageObj, visibleDetections, activeFoodId, hoveredFoodId]);
 
-  const handleMouseMove = (e) => {
-    if (!canvasRef.current || !imageObj) return;
+  const findHitDetection = (e) => {
+    if (!canvasRef.current || !imageObj) return null;
     const canvas = canvasRef.current;
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
+    const mouseX = ((e.clientX - rect.left) * canvas.width) / rect.width;
+    const mouseY = ((e.clientY - rect.top) * canvas.height) / rect.height;
 
-    const mouseX = (e.clientX - rect.left) * scaleX;
-    const mouseY = (e.clientY - rect.top) * scaleY;
+    return (
+      visibleDetections.find((det) => {
+        const { x, y, w, h } = det.bounding_box;
+        return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
+      }) || null
+    );
+  };
 
-    const hit = detections.find(det => {
-      const { x, y, w, h } = det.bounding_box;
-      return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
-    });
-
-    if (hit) {
-      setHoveredFoodId(hit.food_id);
-      canvas.style.cursor = 'pointer';
-    } else {
-      setHoveredFoodId(null);
-      canvas.style.cursor = 'default';
+  const handleMouseMove = (e) => {
+    const hit = findHitDetection(e);
+    if (canvasRef.current) {
+      canvasRef.current.style.cursor = hit ? 'pointer' : 'default';
     }
+    setHoveredFoodId(hit ? hit.food_id : null);
   };
 
   const handleClick = (e) => {
-    if (!canvasRef.current || !imageObj) return;
-    const canvas = canvasRef.current;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-
-    const mouseX = (e.clientX - rect.left) * scaleX;
-    const mouseY = (e.clientY - rect.top) * scaleY;
-
-    const hit = detections.find(det => {
-      const { x, y, w, h } = det.bounding_box;
-      return mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
-    });
-
+    const hit = findHitDetection(e);
     if (hit && onSelectDetection) {
       onSelectDetection(hit.food_id);
     }
   };
 
+  const activeItem = visibleDetections.find((d) => d.food_id === activeFoodId) || visibleDetections[0];
+
   return (
-    <div className="viewer-card" ref={containerRef}>
-      <div className="viewer-header">
-        <h3 style={{ fontSize: '1.2rem', color: 'var(--color-dark-olive)' }}>
-          Meal Scene Inspection
-        </h3>
-        <span style={{ fontSize: '0.82rem', color: 'var(--color-muted)', fontWeight: 500 }}>
-          {detections.length} food region{detections.length === 1 ? '' : 's'} localized
-        </span>
+    <div className="viewer-card-modern">
+      <div className="viewer-header-modern">
+        <div className="viewer-title-group">
+          <Eye size={18} className="viewer-icon" />
+          <h3 className="viewer-title">Visual Localization</h3>
+        </div>
+        <div className="viewer-badge-chip">
+          <span>{visibleDetections.length} Food Region{visibleDetections.length === 1 ? '' : 's'}</span>
+        </div>
       </div>
 
-      <div className="canvas-wrapper">
+      <div className="canvas-wrapper-modern">
         <canvas
           ref={canvasRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setHoveredFoodId(null)}
           onClick={handleClick}
         />
+        {activeItem && (
+          <div className="active-item-floating-pill">
+            <span className="dot-pulse" />
+            <span>Active: <strong>{activeItem.user_corrected_label || activeItem.label}</strong></span>
+          </div>
+        )}
       </div>
 
-      <div className="canvas-hint">
-        <MousePointer size={14} />
-        <span>Click or hover on any food bounding box to inspect and correct label</span>
+      <div className="canvas-footer-hints">
+        <span>Click on any bounding box to inspect item macros</span>
       </div>
     </div>
   );

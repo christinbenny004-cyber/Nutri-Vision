@@ -28,4 +28,36 @@ class ImageFlags(BaseModel):
 class InferenceResponse(BaseModel):
     detections: List[DetectionItem] = Field(..., description="List of detected and classified food items")
     image_flags: ImageFlags = Field(..., description="Image quality and pipeline fallback flags")
-    model_version: str = Field("v0.3.0-detection+classification", description="Pipeline model version identifier")
+    model_version: str = Field("v0.4.0-detection+classification+rag", description="Pipeline model version identifier")
+
+
+class FoodDetailsRequest(BaseModel):
+    label: str = Field(..., description="Food label or free-text dish name to extract nutrition for")
+    alternatives: List[str] = Field(default_factory=list, description="Optional top-K alternative labels from classifier")
+    context: Optional[str] = Field(None, description="Optional meal or cuisine context")
+
+
+class CitationItem(BaseModel):
+    source: str = Field(..., description="Authoritative nutrition source citation (e.g. USDA FDC / IFCT 2017)")
+    id_or_ref: str = Field(..., description="Canonical corpus ID or reference key")
+    matched_label: str = Field(..., description="Display name of the matched food record")
+
+
+class FoodDetailsResponse(BaseModel):
+    display_name: str = Field(..., description="Display name of the matched or queried food")
+    calories_kcal: Optional[float] = Field(None, description="Calories in kcal per serving unit (null if unverified)")
+    protein_g: Optional[float] = Field(None, description="Protein in grams per serving unit (null if unverified)")
+    fat_g: Optional[float] = Field(None, description="Total fat in grams per serving unit (null if unverified)")
+    carbs_g: Optional[float] = Field(None, description="Carbohydrates in grams per serving unit (null if unverified)")
+    serving_unit: str = Field("100g", description="Reference serving unit")
+    source: str = Field(..., description="Primary authoritative nutrition source")
+    fiber_g: Optional[float] = Field(None, description="Dietary fiber in grams (only when present in source)")
+    sodium_mg: Optional[float] = Field(None, description="Sodium in milligrams (only when present in source)")
+    cuisine: Optional[str] = Field(None, description="Cuisine classification from taxonomy")
+    category: Optional[str] = Field(None, description="Food subcategory from taxonomy")
+    summary: Optional[str] = Field(None, description="Grounded plain-language food summary")
+    typical_ingredients: List[str] = Field(default_factory=list, description="Grounded ingredients list if present in source")
+    retrieval_method: str = Field(..., description="Retrieval tier used: exact | hybrid_rag | none")
+    retrieval_score: float = Field(..., description="Normalized retrieval similarity score (0.0 to 1.0)")
+    citations: List[CitationItem] = Field(default_factory=list, description="Grounded source citations")
+    needs_review: bool = Field(False, description="True if match is low-confidence or no verified source matched")

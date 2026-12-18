@@ -1,157 +1,90 @@
 const express = require('express');
-const router = express.Router();
 const fs = require('fs');
-const path = require('path');
-const axios = require('axios');
-const FormData = require('form-data');
-const upload = require('../middleware/upload');
-const Meal = require('../models/Meal');
-const { getDBStatus } = require('../config/db');
+const defaultUpload = require('../middleware/upload');
+const { isConnectionError } = require('../services/inferenceClient');
 
-// In-memory fallback repository for offline dev when MongoDB is not running
-const fallbackMeals = [];
-
-// Load verified USDA & IFCT Nutrition table
-const NUTRITION_FILE_NAME = 'nutrition_lookup_table.json';
-const nutritionSeedPath = path.join(__dirname, '..', 'data', NUTRITION_FILE_NAME);
-let nutritionSeed = { items: {} };
-try {
-  if (fs.existsSync(nutritionSeedPath)) {
-    const raw = fs.readFileSync(nutritionSeedPath, 'utf8');
-    nutritionSeed = JSON.parse(raw);
-  }
-} catch (e) {
-  console.warn('[Nutrition] Could not load nutrition seed:', e.message);
-}
-
-const lookupNutrition = (label) => {
-  if (!label) return null;
-  const normalizedKey = label.toLowerCase().trim().replace(/[\s-]+/g, '_');
-  if (nutritionSeed.items) {
-    if (nutritionSeed.items[normalizedKey]) {
-      return nutritionSeed.items[normalizedKey];
-    }
-    // Handle fallback for unknown/mixed foods
-    if (normalizedKey.includes('unknown') && nutritionSeed.items['unknown_food']) {
-      return nutritionSeed.items['unknown_food'];
-    }
-  }
-  return null;
-};
-
-// Accept either 'meal_image' or 'image' field
-const uploadMiddleware = (req, res, next) => {
-  const single = upload.single('meal_image');
-  single(req, res, (err) => {
-    if (err) {
-      // If error or field name was 'image', try 'image'
-      const fallbackUpload = upload.single('image');
-      return fallbackUpload(req, res, next);
-    }
-    next();
-  });
-};
-
-router.post('/', uploadMiddleware, async (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({
-      error: 'No image uploaded. Please provide a file with field name "meal_image" or "image".',
-    });
-  }
-
-  const pythonServiceUrl = process.env.INFERENCE_SERVICE_URL || 'http://127.0.0.1:8000/infer';
-  const filePath = req.file.path;
-  const imageUrl = `/uploads/${req.file.filename}`;
-
+const safeUnlink = (filePath) => {
+  if (!filePath) return;
   try {
-    // 1. Forward image to Python FastAPI inference service
-    const form = new FormData();
-    form.append('file', fs.createReadStream(filePath), {
-      filename: req.file.originalname,
-      contentType: req.file.mimetype,
-    });
+    if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+  } catch (err) {
+    console.warn('[Analyze] Failed to clean up uploaded file:', err.message);
+  }
+};
 
-    const pythonResponse = await axios.post(pythonServiceUrl, form, {
-      headers: {
-        ...form.getHeaders(),
-      },
-      timeout: 30000,
-    });
+const createAnalyzeRouter = ({ mealStore, inferenceClient, upload = defaultUpload }) => {
+  const router = express.Router();
 
-    const inferenceData = pythonResponse.data;
+  const uploadFields = upload.fields([
+    { name: 'meal_image', maxCount: 1 },
+    { name: 'image', maxCount: 1 },
+  ]);
 
-    // 2. Attach nutrition data if present in seed table (never fabricate)
-    const enrichedDetections = (inferenceData.detections || []).map((det) => {
-      const nutrition = lookupNutrition(det.label);
-      return {
-        ...det,
-        nutrition: nutrition || null,
-      };
-    });
-
-    // Ensure detections are strictly sorted by confidence descending with item_1 as highest
-    enrichedDetections.sort((a, b) => {
-      const confA = a.confidence ?? 0;
-      const confB = b.confidence ?? 0;
-      if (confB !== confA) {
-        return confB - confA;
+  const uploadMiddleware = (req, res, next) => {
+    uploadFields(req, res, (err) => {
+      if (err) {
+        const status = err.status || (err.name === 'MulterError' ? 400 : 400);
+        return res.status(status).json({ error: err.message });
       }
-      return (b.yolo_confidence ?? 0) - (a.yolo_confidence ?? 0);
+      const files = req.files || {};
+      req.file = (files.meal_image && files.meal_image[0]) || (files.image && files.image[0]) || null;
+      return next();
     });
+  };
 
-    enrichedDetections.forEach((det, idx) => {
-      det.food_id = `item_${idx + 1}`;
-    });
+  router.post('/', uploadMiddleware, async (req, res) => {
+    if (!req.file) {
+      return res.status(400).json({
+        error: 'No image uploaded. Please provide a file with field name "meal_image" or "image".',
+      });
+    }
 
-    // 3. Persist to MongoDB (or fallback store)
-    let mealId = `local_${Date.now()}`;
-    const dbStatus = getDBStatus();
+    const filePath = req.file.path;
+    const imageUrl = `/uploads/${req.file.filename}`;
 
-    if (dbStatus.connected) {
-      try {
-        const savedMeal = await Meal.create({
-          imageUrl,
-          originalFilename: req.file.originalname,
-          detections: enrichedDetections,
-          image_flags: inferenceData.image_flags,
-          model_version: inferenceData.model_version,
-        });
-        mealId = savedMeal._id.toString();
-      } catch (dbErr) {
-        console.error('[MongoDB] Error saving meal:', dbErr.message);
-      }
-    } else {
-      const fallbackRecord = {
-        _id: mealId,
+    try {
+      const analysis = await inferenceClient.analyzeMealImage({
+        filePath,
+        originalFilename: req.file.originalname,
+        mimeType: req.file.mimetype,
+      });
+
+      const saved = await mealStore.saveMeal({
         imageUrl,
         originalFilename: req.file.originalname,
-        detections: enrichedDetections,
-        image_flags: inferenceData.image_flags,
-        model_version: inferenceData.model_version,
-        createdAt: new Date(),
-      };
-      fallbackMeals.unshift(fallbackRecord);
+        detections: analysis.detections,
+        image_flags: analysis.image_flags,
+        model_version: analysis.model_version,
+      });
+
+      return res.json({
+        meal_id: saved.meal_id,
+        image_url: saved.image_url,
+        detections: analysis.detections,
+        image_flags: analysis.image_flags,
+        model_version: analysis.model_version,
+        nutrition_database_status: analysis.nutrition_database_status,
+      });
+    } catch (error) {
+      safeUnlink(filePath);
+      console.error('[Analyze Error]', error.response?.data || error.message);
+      const unreachable = error.code === 'INFERENCE_UNREACHABLE' || isConnectionError(error);
+      const status = unreachable ? 503 : error.statusCode || error.response?.status || 500;
+      const detail = unreachable
+        ? error.code === 'INFERENCE_UNREACHABLE'
+          ? error.message
+          : `Inference service is unreachable (${error.message}). Start the Python inference service on port 8000.`
+        : error.response?.data?.detail || error.message || 'Error processing meal image';
+      return res.status(status).json({
+        error: unreachable ? 'Inference service unreachable' : 'Inference proxy failure',
+        detail,
+      });
     }
+  });
 
-    // 4. Return enriched response strictly containing pipeline output + meal metadata
-    return res.json({
-      meal_id: mealId,
-      image_url: imageUrl,
-      detections: enrichedDetections,
-      image_flags: inferenceData.image_flags,
-      model_version: inferenceData.model_version,
-      nutrition_database_status: 'partial_seed_only_needs_usda_data',
-    });
-  } catch (error) {
-    console.error('[Analyze Error]', error.response?.data || error.message);
-    const status = error.response?.status || 500;
-    const detail = error.response?.data?.detail || error.message || 'Error processing meal image';
-    return res.status(status).json({
-      error: 'Inference proxy failure',
-      detail,
-    });
-  }
-});
+  return router;
+};
 
-module.exports = router;
-module.exports.fallbackMeals = fallbackMeals;
+module.exports = { createAnalyzeRouter };

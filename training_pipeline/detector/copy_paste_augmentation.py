@@ -28,7 +28,9 @@ def random_scale(img, min_scale=0.3, max_scale=0.7):
     return cv2.resize(img, (new_w, new_h))
 
 def paste_with_mask(bg, fg, x, y):
-    """Pastes foreground with alpha channel onto background."""
+    """Pastes foreground with optional alpha channel onto background."""
+    if fg.ndim == 2:
+        fg = cv2.cvtColor(fg, cv2.COLOR_GRAY2BGR)
     if fg.shape[2] == 4:
         alpha_s = fg[:, :, 3] / 255.0
         alpha_l = 1.0 - alpha_s

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { fetchMeals, getAssetUrl } from '../api/client';
+import { filterKnownDetections } from '../state/mealSession';
 import { Clock, ChevronRight, ArrowLeft } from 'lucide-react';
 
 export default function RecentScans({ onSelectMeal, onBackToScanner }) {
@@ -57,8 +58,9 @@ export default function RecentScans({ onSelectMeal, onBackToScanner }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         {meals.map((meal) => {
           const formattedDate = new Date(meal.createdAt).toLocaleString();
-          const itemsCount = meal.detections?.length || 0;
-          const labelsList = (meal.detections || []).map(d => d.user_corrected_label || d.label).join(', ');
+          const visible = filterKnownDetections(meal.detections);
+          const itemsCount = visible.length;
+          const labelsList = visible.map(d => d.user_corrected_label || d.label).join(', ');
 
           return (
             <div 

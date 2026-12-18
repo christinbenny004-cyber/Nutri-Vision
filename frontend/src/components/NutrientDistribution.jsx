@@ -1,237 +1,120 @@
 import React, { useState } from 'react';
-import { Flame, PieChart, ShieldCheck, Layers, Award } from 'lucide-react';
+import { Flame } from 'lucide-react';
+import { computeMacroSummary } from '../state/mealSession';
 
-export default function NutrientDistribution({ 
-  detections = [], 
-  activeFoodId, 
-  onSelectDetection 
-}) {
+export default function NutrientDistribution({ detections = [], activeFoodId }) {
   const [viewMode, setViewMode] = useState('active'); // 'active' | 'total'
 
-  if (!detections || detections.length === 0) {
+  const summary = computeMacroSummary(detections, activeFoodId);
+  if (summary.visible.length === 0) {
     return null;
   }
 
-  // Active item
-  const activeItem = detections.find((d) => d.food_id === activeFoodId) || detections[0];
-  const activeNutrition = activeItem?.nutrition;
-
-  // Meal totals
-  const validNutritions = detections
-    .map((d) => d.nutrition)
-    .filter((n) => n && typeof n.calories_kcal === 'number');
-
-  const totalCalories = validNutritions.reduce((acc, n) => acc + (n.calories_kcal || 0), 0);
-  const totalProtein = validNutritions.reduce((acc, n) => acc + (n.protein_g || 0), 0);
-  const totalFat = validNutritions.reduce((acc, n) => acc + (n.fat_g || 0), 0);
-  const totalCarbs = validNutritions.reduce((acc, n) => acc + (n.carbs_g || 0), 0);
-
-  // Determine current active metrics based on view mode
   const isTotal = viewMode === 'total';
-  const currentTitle = isTotal 
-    ? `Entire Meal (${validNutritions.length} items logged)`
-    : `${activeItem?.food_id ? activeItem.food_id.toUpperCase() + ': ' : ''}${activeItem?.user_corrected_label || activeItem?.label || 'Selected Item'}`;
+  const metrics = isTotal ? summary.total : summary.active;
+  const { activeItem, activeNutrition } = summary;
 
-  const currentCalories = isTotal 
-    ? totalCalories 
-    : (activeNutrition?.calories_kcal ?? 0);
-
-  const currentProtein = isTotal 
-    ? totalProtein 
-    : (activeNutrition?.protein_g ?? 0);
-
-  const currentFat = isTotal 
-    ? totalFat 
-    : (activeNutrition?.fat_g ?? 0);
-
-  const currentCarbs = isTotal 
-    ? totalCarbs 
-    : (activeNutrition?.carbs_g ?? 0);
-
-  const currentSource = isTotal 
-    ? 'Aggregated from USDA FoodData Central & IFCT 2017' 
-    : (activeNutrition?.source || 'USDA FDC / IFCT Reference');
-
-  const servingText = isTotal
-    ? `Cumulative sum across ${validNutritions.length} detected regions`
-    : `Standard reference serving: ${activeNutrition?.serving_unit || '100g'}`;
-
-  // Calculate Macronutrient Energy Split
-  // Protein = 4 kcal/g, Carbs = 4 kcal/g, Fat = 9 kcal/g
-  const proteinKcal = currentProtein * 4;
-  const carbsKcal = currentCarbs * 4;
-  const fatKcal = currentFat * 9;
-  const sumKcal = proteinKcal + carbsKcal + fatKcal;
-
-  let proteinPct = 0;
-  let carbsPct = 0;
-  let fatPct = 0;
-
-  if (sumKcal > 0) {
-    proteinPct = Math.round((proteinKcal / sumKcal) * 100);
-    carbsPct = Math.round((carbsKcal / sumKcal) * 100);
-    // ensure sum adds to 100
-    fatPct = Math.max(0, 100 - (proteinPct + carbsPct));
-  }
-
-  const hasNutritionData = isTotal ? validNutritions.length > 0 : Boolean(activeNutrition);
+  const currentTitle = isTotal
+    ? `Entire Meal (${summary.total.verifiedCount} Items)`
+    : activeItem?.user_corrected_label || activeItem?.label || 'Selected Item';
 
   return (
-    <div className="nutrient-distribution-card">
-      {/* Top Header & View Mode Switcher */}
-      <div className="dist-header">
-        <div className="dist-title-wrap">
-          <div className="dist-icon-circle">
-            <Flame size={18} />
+    <div className="macro-card-modern">
+      <div className="macro-card-header">
+        <div className="macro-title-group">
+          <div className="macro-flame-icon">
+            <Flame size={16} />
           </div>
           <div>
-            <h3 className="dist-title">Nutrients & Calories Distribution</h3>
-            <p className="dist-subtitle">Authentic reference macros & energy breakdown</p>
+            <h3 className="macro-card-title">{currentTitle}</h3>
+            <span className="macro-card-subtitle">
+              {isTotal
+                ? 'Cumulative nutrition across meal'
+                : `Reference: ${activeNutrition?.serving_unit || '100g serving'}`}
+            </span>
           </div>
         </div>
 
-        <div className="dist-toggle-group">
+        <div className="macro-toggle-pill">
           <button
             type="button"
-            className={`dist-toggle-btn ${viewMode === 'active' ? 'active' : ''}`}
+            className={`toggle-btn ${!isTotal ? 'active' : ''}`}
             onClick={() => setViewMode('active')}
           >
-            Selected Item
+            Item
           </button>
           <button
             type="button"
-            className={`dist-toggle-btn ${viewMode === 'total' ? 'active' : ''}`}
+            className={`toggle-btn ${isTotal ? 'active' : ''}`}
             onClick={() => setViewMode('total')}
           >
-            Full Meal Total
+            Total Meal
           </button>
         </div>
       </div>
 
-      {!hasNutritionData ? (
-        <div className="dist-empty-state">
-          <p>Nutrition reference data pending for this item. Select an alternative or edit label to view macros.</p>
+      <div className="calorie-metric-row">
+        <div className="calorie-number-group">
+          <span className="calorie-huge">
+            {metrics.calories !== null ? Math.round(metrics.calories) : '—'}
+          </span>
+          <span className="calorie-unit">
+            {metrics.calories !== null ? 'kcal' : 'unverified'}
+          </span>
         </div>
-      ) : (
-        <>
-          {/* Main Calorie & Target Display */}
-          <div className="dist-calories-hero">
-            <div className="dist-hero-left">
-              <span className="dist-target-badge">{currentTitle}</span>
-              <div className="dist-cal-number-row">
-                <span className="dist-cal-val">{Math.round(currentCalories)}</span>
-                <span className="dist-cal-unit">kcal</span>
-              </div>
-              <span className="dist-serving-note">{servingText}</span>
-            </div>
+        <div className="macro-legend-pills">
+          <span className="legend-chip chip-carbs">🍞 Carbs {metrics.carbsPct}%</span>
+          <span className="legend-chip chip-protein">🥩 Protein {metrics.proteinPct}%</span>
+          <span className="legend-chip chip-fat">🥑 Fat {metrics.fatPct}%</span>
+        </div>
+      </div>
 
-            <div className="dist-hero-right">
-              <div className="dist-source-pill">
-                <ShieldCheck size={14} />
-                <span>{currentSource}</span>
-              </div>
-            </div>
-          </div>
+      <div className="energy-split-bar" aria-label="Energy Distribution Bar">
+        <div className="bar-carbs" style={{ width: `${metrics.carbsPct}%` }} title={`Carbs: ${metrics.carbsPct}%`} />
+        <div className="bar-protein" style={{ width: `${metrics.proteinPct}%` }} title={`Protein: ${metrics.proteinPct}%`} />
+        <div className="bar-fat" style={{ width: `${metrics.fatPct}%` }} title={`Fat: ${metrics.fatPct}%`} />
+      </div>
 
-          {/* Calorie Macro Distribution Segmented Bar */}
-          <div className="dist-bar-section">
-            <div className="dist-bar-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-dark-olive)' }}>
-                <PieChart size={14} />
-                <span>Calorie Energy Distribution (% of kcal)</span>
-              </div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--color-muted)' }}>
-                4 kcal/g (P, C) • 9 kcal/g (F)
-              </span>
-            </div>
+      <div className="macro-bento-row">
+        <div className="bento-macro-item item-carbs">
+          <span className="bento-label">Carbs</span>
+          <span className="bento-grams">{metrics.carbs.toFixed(1)}g</span>
+          <span className="bento-sub">{Math.round(metrics.carbsKcal)} kcal</span>
+        </div>
 
-            <div className="dist-progress-bar">
-              <div 
-                className="dist-progress-seg seg-carbs" 
-                style={{ width: `${carbsPct}%` }}
-                title={`Carbohydrates: ${carbsPct}% (${Math.round(carbsKcal)} kcal)`}
-              />
-              <div 
-                className="dist-progress-seg seg-protein" 
-                style={{ width: `${proteinPct}%` }}
-                title={`Protein: ${proteinPct}% (${Math.round(proteinKcal)} kcal)`}
-              />
-              <div 
-                className="dist-progress-seg seg-fat" 
-                style={{ width: `${fatPct}%` }}
-                title={`Fat: ${fatPct}% (${Math.round(fatKcal)} kcal)`}
-              />
-            </div>
+        <div className="bento-macro-item item-protein">
+          <span className="bento-label">Protein</span>
+          <span className="bento-grams">{metrics.protein.toFixed(1)}g</span>
+          <span className="bento-sub">{Math.round(metrics.proteinKcal)} kcal</span>
+        </div>
 
-            {/* Distribution Legend */}
-            <div className="dist-legend-row">
-              <div className="dist-legend-item">
-                <span className="dist-legend-dot dot-carbs" />
-                <span className="dist-legend-label">Carbs:</span>
-                <strong>{carbsPct}%</strong>
-                <span className="dist-legend-grams">({currentCarbs.toFixed(1)}g)</span>
-              </div>
-              <div className="dist-legend-item">
-                <span className="dist-legend-dot dot-protein" />
-                <span className="dist-legend-label">Protein:</span>
-                <strong>{proteinPct}%</strong>
-                <span className="dist-legend-grams">({currentProtein.toFixed(1)}g)</span>
-              </div>
-              <div className="dist-legend-item">
-                <span className="dist-legend-dot dot-fat" />
-                <span className="dist-legend-label">Fat:</span>
-                <strong>{fatPct}%</strong>
-                <span className="dist-legend-grams">({currentFat.toFixed(1)}g)</span>
-              </div>
-            </div>
-          </div>
+        <div className="bento-macro-item item-fat">
+          <span className="bento-label">Total Fat</span>
+          <span className="bento-grams">{metrics.fat.toFixed(1)}g</span>
+          <span className="bento-sub">{Math.round(metrics.fatKcal)} kcal</span>
+        </div>
+      </div>
 
-          {/* 3 Macro Cards */}
-          <div className="dist-macros-grid">
-            <div className="dist-macro-card card-carbs">
-              <div className="macro-card-top">
-                <span className="macro-emoji">🍞</span>
-                <span className="macro-name">Carbohydrates</span>
-              </div>
-              <div className="macro-val-row">
-                <span className="macro-val">{currentCarbs.toFixed(1)}</span>
-                <span className="macro-g">g</span>
-              </div>
-              <div className="macro-cal-sub">
-                {Math.round(carbsKcal)} kcal • {carbsPct}% energy
-              </div>
-            </div>
-
-            <div className="dist-macro-card card-protein">
-              <div className="macro-card-top">
-                <span className="macro-emoji">🥩</span>
-                <span className="macro-name">Protein</span>
-              </div>
-              <div className="macro-val-row">
-                <span className="macro-val">{currentProtein.toFixed(1)}</span>
-                <span className="macro-g">g</span>
-              </div>
-              <div className="macro-cal-sub">
-                {Math.round(proteinKcal)} kcal • {proteinPct}% energy
-              </div>
-            </div>
-
-            <div className="dist-macro-card card-fat">
-              <div className="macro-card-top">
-                <span className="macro-emoji">🥑</span>
-                <span className="macro-name">Total Fat</span>
-              </div>
-              <div className="macro-val-row">
-                <span className="macro-val">{currentFat.toFixed(1)}</span>
-                <span className="macro-g">g</span>
-              </div>
-              <div className="macro-cal-sub">
-                {Math.round(fatKcal)} kcal • {fatPct}% energy
-              </div>
-            </div>
-          </div>
-        </>
-      )}
+      <div className="macro-card-footer-note">
+        <span>
+          Authoritative Source:{' '}
+          {isTotal
+            ? 'USDA FDC / IFCT 2017 (verified items only)'
+            : activeNutrition?.citations?.[0]?.source ||
+              activeNutrition?.source ||
+              'No verified source match'}
+          {!isTotal && activeNutrition?.retrieval_method && (
+            <>
+              {' · '}
+              {activeNutrition.retrieval_method === 'exact'
+                ? 'Exact Match'
+                : activeNutrition.retrieval_method === 'hybrid_rag'
+                ? 'Hybrid RAG'
+                : 'Unverified'}
+            </>
+          )}
+        </span>
+      </div>
     </div>
   );
 }

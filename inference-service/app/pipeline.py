@@ -1,29 +1,164 @@
+from __future__ import annotations
+
 import os
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Callable, Dict, List, Optional, Protocol
+
 import numpy as np
-import cv2
-import torch
-import torch.nn.functional as F
 from PIL import Image
-from transformers import AutoImageProcessor, AutoModelForImageClassification
-from ultralytics import YOLO
 
 CLASSIFICATION_THRESHOLD = 0.50
+MODEL_VERSION = "v0.4.0-detection+classification+rag"
+
+
+@dataclass
+class DetectedBox:
+    x1: int
+    y1: int
+    x2: int
+    y2: int
+    label: str
+    confidence: float
+    mask: Optional[np.ndarray] = None
+
+
+class DetectorAdapter(Protocol):
+    def detect(
+        self,
+        image: Image.Image,
+        conf_threshold: float,
+        iou_threshold: float,
+    ) -> List[DetectedBox]: ...
+
+
+class ClassifierAdapter(Protocol):
+    def classify(self, image: Image.Image, top_k: int = 5) -> List[Dict]: ...
+
 
 def fallback_to_vlm(crop_image: Image.Image) -> str:
-    # Mock VLM fallback for low confidence predictions.
-    # In production, this would call a CLIP model or external VLM API.
+    # Default VLM fallback adapter when classifier confidence is below threshold.
     return "Unknown Food"
 
 
+class YoloDetectorAdapter:
+    """Production YOLO adapter loaded lazily from disk weights."""
+
+    def __init__(self, detector_path: Path):
+        self.detector_path = Path(detector_path)
+        self._model = None
+
+    def load(self) -> None:
+        if self._model is not None:
+            return
+        if not self.detector_path.exists():
+            raise FileNotFoundError(f"Detector weights not found at: {self.detector_path}")
+        from ultralytics import YOLO
+
+        print(f"Loading YOLO detector from: {self.detector_path}")
+        self._model = YOLO(str(self.detector_path))
+
+    @property
+    def num_classes(self) -> int:
+        return len(self._model.names) if self._model is not None else 0
+
+    def detect(
+        self,
+        image: Image.Image,
+        conf_threshold: float,
+        iou_threshold: float,
+    ) -> List[DetectedBox]:
+        if self._model is None:
+            self.load()
+        raw = self._model(image, conf=conf_threshold, iou=iou_threshold, verbose=False)[0]
+        boxes: List[DetectedBox] = []
+        has_masks = hasattr(raw, "masks") and raw.masks is not None
+        for i, box in enumerate(raw.boxes):
+            x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
+            mask_data = raw.masks.data[i].cpu().numpy() if has_masks else None
+            boxes.append(
+                DetectedBox(
+                    x1=x1,
+                    y1=y1,
+                    x2=x2,
+                    y2=y2,
+                    label=str(self._model.names[int(box.cls)]),
+                    confidence=float(box.conf),
+                    mask=mask_data,
+                )
+            )
+        return boxes
+
+
+class VitClassifierAdapter:
+    """Production HuggingFace ViT classifier adapter loaded lazily from disk."""
+
+    def __init__(self, classifier_dir: Path, device: Optional[str] = None):
+        self.classifier_dir = Path(classifier_dir)
+        self._explicit_device = device
+        self.device = device or "cpu"
+        self._processor = None
+        self._model = None
+
+    def load(self) -> None:
+        if self._model is not None:
+            return
+        if not self.classifier_dir.exists():
+            raise FileNotFoundError(f"Classifier directory not found at: {self.classifier_dir}")
+        import torch
+        from transformers import AutoImageProcessor, AutoModelForImageClassification
+
+        self.device = self._explicit_device or ("cuda" if torch.cuda.is_available() else "cpu")
+        print(f"Loading ViT classifier from: {self.classifier_dir} on device: {self.device}")
+        self._processor = AutoImageProcessor.from_pretrained(str(self.classifier_dir))
+        self._model = AutoModelForImageClassification.from_pretrained(str(self.classifier_dir))
+        self._model = self._model.to(self.device)
+        self._model.eval()
+
+    @property
+    def num_classes(self) -> int:
+        return len(self._model.config.id2label) if self._model is not None else 0
+
+    def classify(self, image: Image.Image, top_k: int = 5) -> List[Dict]:
+        if self._model is None:
+            self.load()
+        import torch
+        import torch.nn.functional as F
+
+        inputs = self._processor(images=image.convert("RGB"), return_tensors="pt")
+        inputs = {k: v.to(self.device) for k, v in inputs.items()}
+
+        with torch.no_grad():
+            logits = self._model(**inputs).logits
+
+        probs = F.softmax(logits, dim=-1)[0]
+        top_k_result = torch.topk(probs, k=min(top_k, probs.shape[0]))
+
+        predictions = []
+        for score, idx in zip(top_k_result.values, top_k_result.indices):
+            raw_label = self._model.config.id2label[idx.item()]
+            predictions.append(
+                {
+                    "label": raw_label.replace("_", " ").title(),
+                    "raw_label": raw_label,
+                    "confidence": round(score.item(), 4),
+                }
+            )
+        return predictions
+
+
 class NutriVisionPipeline:
+    """Deep meal-analysis module with injectable detector, classifier, and VLM seams."""
+
     def __init__(
         self,
         detector_path: Optional[str | Path] = None,
         classifier_dir: Optional[str | Path] = None,
         conf_threshold: float = 0.25,
         iou_threshold: float = 0.45,
+        detector_adapter: Optional[DetectorAdapter] = None,
+        classifier_adapter: Optional[ClassifierAdapter] = None,
+        vlm_fallback: Callable[[Image.Image], str] = fallback_to_vlm,
     ):
         base_dir = Path(__file__).resolve().parent.parent.parent
         self.detector_path = Path(
@@ -41,155 +176,137 @@ class NutriVisionPipeline:
         self.conf_threshold = float(os.getenv("CONF_THRESHOLD", conf_threshold))
         self.iou_threshold = float(os.getenv("IOU_THRESHOLD", iou_threshold))
 
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.detector = None
-        self.classifier = None
-        self.processor = None
-        self.loaded = False
+        self._detector_adapter = detector_adapter
+        self._classifier_adapter = classifier_adapter
+        self._vlm_fallback = vlm_fallback
+        self.device = "cpu"
+        self.loaded = bool(detector_adapter is not None and classifier_adapter is not None)
 
-    def load(self):
+    def load(self) -> None:
         if self.loaded:
             return
 
-        if not self.detector_path.exists():
-            raise FileNotFoundError(f"Detector weights not found at: {self.detector_path}")
-        if not self.classifier_dir.exists():
-            raise FileNotFoundError(f"Classifier directory not found at: {self.classifier_dir}")
-
-        print(f"Loading YOLO detector from: {self.detector_path}")
-        self.detector = YOLO(str(self.detector_path))
-
-        print(f"Loading ViT classifier from: {self.classifier_dir} on device: {self.device}")
-        self.processor = AutoImageProcessor.from_pretrained(str(self.classifier_dir))
-        self.classifier = AutoModelForImageClassification.from_pretrained(str(self.classifier_dir))
-        self.classifier = self.classifier.to(self.device)
-        self.classifier.eval()
+        if self._detector_adapter is None:
+            yolo = YoloDetectorAdapter(self.detector_path)
+            yolo.load()
+            self._detector_adapter = yolo
+        if self._classifier_adapter is None:
+            vit = VitClassifierAdapter(self.classifier_dir)
+            vit.load()
+            self._classifier_adapter = vit
+            self.device = vit.device
 
         self.loaded = True
-        print(f"NutriVision pipeline models successfully loaded. Detector classes: {len(self.detector.names)}, Classifier classes: {len(self.classifier.config.id2label)}")
+        print("NutriVision pipeline models successfully loaded.")
 
     def classify_food(self, image: Image.Image, top_k: int = 5) -> List[Dict]:
-        """
-        Classify a food image/crop and return top-K predictions.
-        """
-        inputs = self.processor(images=image.convert("RGB"), return_tensors="pt")
-        inputs = {k: v.to(self.device) for k, v in inputs.items()}
+        if not self.loaded:
+            self.load()
+        return self._classifier_adapter.classify(image, top_k=top_k)
 
-        with torch.no_grad():
-            logits = self.classifier(**inputs).logits
+    def _crop_box(
+        self,
+        img_rgb: Image.Image,
+        img_array: np.ndarray,
+        box: DetectedBox,
+        width: int,
+        height: int,
+    ) -> Optional[Image.Image]:
+        # Reject degenerate original boxes before padding
+        if (box.x2 - box.x1) < 5 or (box.y2 - box.y1) < 5:
+            return None
 
-        probs = F.softmax(logits, dim=-1)[0]
-        top_k_result = torch.topk(probs, k=min(top_k, probs.shape[0]))
+        pad = 10
+        x1_p = max(0, box.x1 - pad)
+        y1_p = max(0, box.y1 - pad)
+        x2_p = min(width, box.x2 + pad)
+        y2_p = min(height, box.y2 + pad)
 
-        predictions = []
-        for score, idx in zip(top_k_result.values, top_k_result.indices):
-            raw_label = self.classifier.config.id2label[idx.item()]
-            label_clean = raw_label.replace("_", " ").title()
-            predictions.append({
-                "label": label_clean,
-                "raw_label": raw_label,
-                "confidence": round(score.item(), 4),
-            })
+        if (x2_p - x1_p) < 5 or (y2_p - y1_p) < 5:
+            return None
 
-        return predictions
+        if box.mask is not None:
+            import cv2
+
+            mask_resized = cv2.resize(box.mask, (width, height), interpolation=cv2.INTER_NEAREST)
+            black_bg = np.zeros_like(img_array)
+            black_bg[mask_resized.astype(bool)] = img_array[mask_resized.astype(bool)]
+            return Image.fromarray(black_bg).crop((x1_p, y1_p, x2_p, y2_p))
+
+        return img_rgb.crop((x1_p, y1_p, x2_p, y2_p))
 
     def analyse_meal_image(self, image: Image.Image) -> Dict:
-        """
-        Full detection + classification pipeline matching target schema.
-        """
+        """Full detection + classification pipeline matching target schema."""
         if not self.loaded:
             self.load()
 
         img_rgb = image.convert("RGB")
         w, h = img_rgb.size
 
-        # Image quality flags
         img_array = np.array(img_rgb)
         brightness = float(img_array.mean())
         low_lighting = bool(brightness < 50)
         low_resolution = bool(w < 480 or h < 480)
 
-        # Step 1: Detect food regions with YOLO (with NMS IoU threshold)
-        detections_raw = self.detector(
+        detected_boxes = self._detector_adapter.detect(
             img_rgb,
-            conf=self.conf_threshold,
-            iou=self.iou_threshold,
-            verbose=False,
-        )[0]
+            conf_threshold=self.conf_threshold,
+            iou_threshold=self.iou_threshold,
+        )
 
-        detections = []
-        single_item_fallback = len(detections_raw.boxes) == 0
+        detections: List[Dict] = []
+        single_item_fallback = len(detected_boxes) == 0
 
         if single_item_fallback:
-            # Fallback: classify entire image as single item
             preds = self.classify_food(img_rgb, top_k=5)
             best_pred = preds[0]
-            
-            final_label = best_pred["label"] if best_pred["confidence"] >= CLASSIFICATION_THRESHOLD else fallback_to_vlm(img_rgb)
-            
-            detections.append({
-                "food_id": "item_1",
-                "label": final_label,
-                "confidence": best_pred["confidence"],
-                "yolo_label": None,
-                "yolo_confidence": None,
-                "top_5_alternatives": [p["label"] for p in preds[1:]],
-                "bounding_box": {"x": 0, "y": 0, "w": w, "h": h},
-            })
+            final_label = (
+                best_pred["label"]
+                if best_pred["confidence"] >= CLASSIFICATION_THRESHOLD
+                else self._vlm_fallback(img_rgb)
+            )
+            detections.append(
+                {
+                    "food_id": "item_1",
+                    "label": final_label,
+                    "confidence": round(best_pred["confidence"], 4),
+                    "yolo_label": None,
+                    "yolo_confidence": None,
+                    "top_5_alternatives": [p["label"] for p in preds[1:]],
+                    "bounding_box": {"x": 0, "y": 0, "w": w, "h": h},
+                }
+            )
         else:
-            # Step 2: Classify each detected region
-            raw_detections = []
-            for i, box in enumerate(detections_raw.boxes):
-                x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
-
-                pad = 10
-                x1_p = max(0, x1 - pad)
-                y1_p = max(0, y1 - pad)
-                x2_p = min(w, x2 + pad)
-                y2_p = min(h, y2 + pad)
-
-                # Defensive check against degenerate bounding boxes
-                if (x2_p - x1_p) < 5 or (y2_p - y1_p) < 5:
+            raw_detections: List[Dict] = []
+            for box in detected_boxes:
+                crop = self._crop_box(img_rgb, img_array, box, w, h)
+                if crop is None:
                     continue
-                
-                # Check for masks (Instance Segmentation)
-                if hasattr(detections_raw, 'masks') and detections_raw.masks is not None:
-                    # Mask-aware cropping
-                    mask_data = detections_raw.masks.data[i].cpu().numpy()
-                    # Resize mask to original image dimensions
-                    mask_resized = cv2.resize(mask_data, (w, h), interpolation=cv2.INTER_NEAREST)
-                    
-                    # Create black background image
-                    black_bg = np.zeros_like(img_array)
-                    
-                    # Apply mask
-                    mask_bool = mask_resized.astype(bool)
-                    black_bg[mask_bool] = img_array[mask_bool]
-                    
-                    masked_img = Image.fromarray(black_bg)
-                    crop = masked_img.crop((x1_p, y1_p, x2_p, y2_p))
-                else:
-                    # Standard bounding box cropping
-                    crop = img_rgb.crop((x1_p, y1_p, x2_p, y2_p))
 
                 preds = self.classify_food(crop, top_k=5)
                 best_pred = preds[0]
-                
-                final_label = best_pred["label"] if best_pred["confidence"] >= CLASSIFICATION_THRESHOLD else fallback_to_vlm(crop)
+                final_label = (
+                    best_pred["label"]
+                    if best_pred["confidence"] >= CLASSIFICATION_THRESHOLD
+                    else self._vlm_fallback(crop)
+                )
 
-                yolo_label = self.detector.names[int(box.cls)]
-                yolo_conf = float(box.conf)
+                raw_detections.append(
+                    {
+                        "label": final_label,
+                        "confidence": round(best_pred["confidence"], 4),
+                        "yolo_label": box.label,
+                        "yolo_confidence": round(float(box.confidence), 4),
+                        "top_5_alternatives": [p["label"] for p in preds[1:]],
+                        "bounding_box": {
+                            "x": box.x1,
+                            "y": box.y1,
+                            "w": box.x2 - box.x1,
+                            "h": box.y2 - box.y1,
+                        },
+                    }
+                )
 
-                raw_detections.append({
-                    "label": final_label,
-                    "confidence": round(best_pred["confidence"], 4),
-                    "yolo_label": yolo_label,
-                    "yolo_confidence": round(yolo_conf, 4),
-                    "top_5_alternatives": [p["label"] for p in preds[1:]],
-                    "bounding_box": {"x": x1, "y": y1, "w": x2 - x1, "h": y2 - y1},
-                })
-
-            # Sort so the item with the highest percentage/confidence is item_1
             raw_detections.sort(
                 key=lambda d: (d["confidence"], d.get("yolo_confidence") or 0.0),
                 reverse=True,
@@ -206,9 +323,9 @@ class NutriVisionPipeline:
                 "low_resolution": low_resolution,
                 "single_item_fallback": single_item_fallback,
             },
-            "model_version": "v0.3.0-detection+classification",
+            "model_version": MODEL_VERSION,
         }
 
 
-# Global pipeline instance
+# Default lazily-loaded pipeline instance (no heavy ML imports at module import time)
 pipeline = NutriVisionPipeline()

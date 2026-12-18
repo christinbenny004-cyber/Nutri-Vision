@@ -45,19 +45,30 @@ async function testBackend() {
       throw new Error('Violation: estimated_weight_g or weight_confidence_band found in response');
     }
 
-    // 3. Test feedback endpoint
-    console.log('\n3. Testing POST /api/feedback...');
+    // 3. Test feedback endpoint and assert refreshed nutrition is returned
+    console.log('\n3. Testing POST /api/feedback (with nutrition refresh)...');
     const feedbackPayload = {
       meal_id: mealId,
       food_id: firstDet.food_id,
       original_label: firstDet.label,
-      corrected_label: 'Cheeseburger Deluxe',
+      corrected_label: 'Butter Naan',
       is_alternative_selected: false,
       notes: 'Test user feedback verification',
     };
 
     const feedbackRes = await axios.post(`${BACKEND_URL}/api/feedback`, feedbackPayload);
-    console.log('   [SUCCESS] Feedback response:', feedbackRes.data);
+    console.log('   [SUCCESS] Feedback response:', JSON.stringify(feedbackRes.data, null, 2));
+
+    const refreshed = feedbackRes.data.nutrition;
+    if (!refreshed || typeof refreshed.calories_kcal !== 'number') {
+      throw new Error('Expected refreshed nutrition with numeric calories_kcal after feedback correction');
+    }
+    if (!refreshed.retrieval_method || !Array.isArray(refreshed.citations) || refreshed.citations.length === 0) {
+      throw new Error('Expected retrieval_method and citations in refreshed nutrition response');
+    }
+    console.log(
+      `   [SUCCESS] Verified refreshed nutrition: ${refreshed.display_name} (${refreshed.calories_kcal} kcal, method=${refreshed.retrieval_method})`
+    );
 
     // 4. Test meals history
     console.log('\n4. Testing GET /api/meals...');

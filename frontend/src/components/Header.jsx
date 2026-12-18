@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Activity, Database, History, Camera, X } from 'lucide-react';
+import { Sparkles, History, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
 import { fetchHealth } from '../api/client';
 
 export default function Header({ onToggleHistory, showHistory }) {
   const [health, setHealth] = useState(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     fetchHealth()
@@ -15,88 +14,48 @@ export default function Header({ onToggleHistory, showHistory }) {
   const isHealthy = health?.status === 'ok' && health?.inference_service === 'healthy';
 
   return (
-    <>
-      <header className="site-header">
-        <div className="header-inner">
-          {/* Top-Left Brand Logo */}
-          <div className="brand-wrap" onClick={() => window.location.reload()}>
-            <span className="brand-text">A. Caldwell</span>
-            <span className="brand-subtitle">NutriVision • Food AI</span>
+    <header className="site-header">
+      <div className="header-inner">
+        {/* Left: Brand Identity */}
+        <div className="brand-wrap" onClick={() => window.location.reload()} role="button" tabIndex={0}>
+          <div className="brand-icon-box">
+            <Sparkles size={18} className="brand-sparkle" />
           </div>
+          <div className="brand-titles">
+            <span className="brand-title">NutriVision</span>
+            <span className="brand-badge">Food AI</span>
+          </div>
+        </div>
 
-          {/* Desktop Navigation */}
-          <nav className="header-nav" aria-label="Header Actions">
-            <div className="status-pill">
-              <span className="status-dot" />
-              <span>{isHealthy ? 'Models Online' : 'Engine Starting...'}</span>
-            </div>
+        {/* Center: Symmetrical System Health Pill */}
+        <div className="header-center">
+          <div className={`status-pill ${isHealthy ? 'status-online' : 'status-pending'}`}>
+            <span className="status-dot" />
+            <span className="status-label">{isHealthy ? 'Dual-Engine ML Ready' : 'Connecting Engine...'}</span>
+          </div>
+        </div>
 
-            <div className="status-pill lavender" title="USDA FoodData Central and IFCT 2017 verified databases active">
-              <Database size={13} />
-              <span>USDA & IFCT: Active</span>
-            </div>
-
-            <button 
-              type="button"
-              className={`btn btn-sm ${showHistory ? 'btn-secondary' : 'btn-primary'}`}
-              onClick={onToggleHistory}
-            >
-              <History size={14} />
-              <span>{showHistory ? 'Back to Scanner' : 'Recent History'}</span>
-            </button>
-          </nav>
-
-          {/* Mobile Hamburger Toggle */}
+        {/* Right: Actions */}
+        <div className="header-actions">
           <button 
             type="button"
-            className={`hamburger-toggle ${mobileMenuOpen ? 'active' : ''}`}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation"
+            className={`btn btn-sm ${showHistory ? 'btn-secondary' : 'btn-primary'}`}
+            onClick={onToggleHistory}
           >
-            <span className="hamburger-line" />
-            <span className="hamburger-line" />
-            <span className="hamburger-line" />
+            {showHistory ? (
+              <>
+                <ArrowLeft size={14} />
+                <span>Scanner</span>
+              </>
+            ) : (
+              <>
+                <History size={14} />
+                <span>Recent Scans</span>
+              </>
+            )}
           </button>
-        </div>
-      </header>
-
-      {/* Mobile Drawer Overlay */}
-      <div className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`} onClick={() => setMobileMenuOpen(false)}>
-        <div className="mobile-drawer-content" onClick={(e) => e.stopPropagation()}>
-          <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span className="brand-text">A. Caldwell</span>
-            <button 
-              type="button" 
-              className="btn btn-sm btn-outline" 
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <X size={16} />
-            </button>
-          </div>
-
-          <button 
-            type="button" 
-            className="btn btn-primary"
-            onClick={() => {
-              onToggleHistory();
-              setMobileMenuOpen(false);
-            }}
-          >
-            <History size={16} />
-            <span>{showHistory ? 'Food Scanner' : 'Meal History'}</span>
-          </button>
-
-          <div className="status-pill" style={{ justifyContent: 'center' }}>
-            <span className="status-dot" />
-            <span>{isHealthy ? 'YOLO + ViT Online' : 'Engine Starting...'}</span>
-          </div>
-
-          <div className="status-pill lavender" style={{ justifyContent: 'center' }}>
-            <Database size={14} />
-            <span>USDA & IFCT: Active</span>
-          </div>
         </div>
       </div>
-    </>
+    </header>
   );
 }

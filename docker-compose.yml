@@ -10,5 +10,31 @@ services:
       - mongo_data:/data/db
     restart: unless-stopped
 
+  inference-service:
+    build:
+      context: ./inference-service
+      dockerfile: Dockerfile
+    container_name: nutrivision-inference
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - ./backend/src/data/nutrition_lookup_table.json:/app/data/nutrition_lookup_table.json:ro
+      - ./dataset/taxonomy/master_taxonomy.json:/app/data/master_taxonomy.json:ro
+    environment:
+      - DETECTOR_MODEL_PATH=/app/models/detector/nutrivis_food_detector_v2.pt
+      - CLASSIFIER_MODEL_PATH=/app/models/classifier
+      - CONF_THRESHOLD=0.25
+      - IOU_THRESHOLD=0.45
+      - NUTRITION_TABLE_PATH=/app/data/nutrition_lookup_table.json
+      - TAXONOMY_PATH=/app/data/master_taxonomy.json
+      - RAG_EMBEDDING_MODEL=${RAG_EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      - RAG_MIN_SCORE=${RAG_MIN_SCORE:-0.45}
+      - RAG_TOP_K=${RAG_TOP_K:-5}
+      - LLM_PROVIDER=${LLM_PROVIDER:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+    restart: unless-stopped
+
 volumes:
   mongo_data:
